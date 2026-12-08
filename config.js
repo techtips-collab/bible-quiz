@@ -5,12 +5,12 @@
 // ============================================================
 
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:xxxxxxxxxxxxxx"
+  apiKey: "AIzaSyAy7ks-gYAlYzliG0_YlUekoU3_0cO0Mcg",
+  authDomain: "bible-quiz-7b47e.firebaseapp.com",
+  projectId: "1:1070902128325:web:43e7e9395084da82f34aac",
+  storageBucket: "bible-quiz-7b47e.firebasestorage.app",
+  messagingSenderId: "1070902128325",
+  appId: "  1:1070902128325:web:43e7e9395084da82f34aac"
 };
 
 export const CHURCH = {
