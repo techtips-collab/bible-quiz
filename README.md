@@ -1,2 +1,99 @@
-# bible-quiz
-A modern Bible Quiz Application designed to help users learn, explore, and test their knowledge of the Holy Bible through interactive quizzes, multiple-choice questions, and real-time score tracking. Powered by Firebase for secure authentication and cloud database management.
+# 📖 बाइबल क्विज — Revival Harvest Church
+
+नेपाली बाइबल क्विज वेब एप। Developer: **Gobinda Sunar** (+9779809860090)
+
+## के के छ?
+
+**प्रयोगकर्ताका लागि**
+- नाम, ठेगाना, मोबाइल र Gmail राखेर दर्ता / लगइन, पासवर्ड बिर्सिएमा रिसेट
+- एडमिनले राखेका क्विज सूची: लाइभ, आउँदै (countdown), समाप्त
+- २५ (वा जति चाहियो) प्रश्न, प्रत्येकमा क, ख, ग, घ — ४ विकल्प
+- घडी (timer), प्रश्न सूची, अघिल्लो/अर्को, उत्तर फोनमै सुरक्षित (नेट गए पनि हराउँदैन)
+- समय सकिएपछि उत्तर आफैं पेश हुन्छ
+- पेश गर्नेबित्तिकै नतिजा: कति सही, प्रतिशत, गलत उत्तरमा **रातो ✗ चिन्ह** र सही उत्तर **हरियोमा**
+- "मेरो नतिजा" मा पुराना सबै नतिजा
+- Developer कार्ड (नाम, सम्पर्क, फोटो)
+
+**एडमिनका लागि**
+- ड्यासबोर्ड: जम्मा प्रयोगकर्ता, लाइभ क्विज, अहिले कति जना खेल्दै छन् (लाइभ)
+- क्विज बनाउने: बाइबल पुस्तक (६६ वटै) र अध्याय छान्ने, सुरु/अन्त्य समय, प्रति व्यक्ति समय सीमा
+- प्रश्न एक-एक गरी वा **धेरै एकैपटक टाँसेर** (bulk import) राख्ने
+- प्रश्नको क्रम हरेकलाई फरक (चिट गर्न गाह्रो)
+- सही उत्तर तुरुन्तै वा क्विज सकिएपछि मात्र देखाउने विकल्प
+- नतिजा: नाम अनुसार सही संख्या, %, क्रम (rank), लागेको समय, ट्याब छोडेको संख्या
+- **PDF रिपोर्ट** — सबैको र व्यक्तिगत (चर्चको नाम/लोगो सहित)
+- कसैलाई फेरि खेल्न दिने (reset), प्रयोगकर्ता रोक्ने/खोल्ने, एडमिन बनाउने/हटाउने
+
+**सुरक्षा**
+- Firebase Authentication (पासवर्ड Google ले सुरक्षित राख्छ)
+- Firestore Security Rules: कसैले अर्काको डाटा पढ्न सक्दैन; सामान्य प्रयोगकर्ताले अरूको नाम/इमेल/फोन देख्दैनन्
+- सही उत्तर आफ्नो उत्तर पेश नगरेसम्म कसैले पनि पढ्न सक्दैन (browser खोलेर पनि)
+- प्रश्नहरू क्विज सुरु हुनुअघि लुकेका रहन्छन्
+- एक व्यक्तिले एक पटक मात्र पेश गर्न सक्छ, पछि बदल्न मिल्दैन; समय सकिएपछि पेश हुँदैन (server समय अनुसार)
+- आफैंलाई एडमिन बनाउन मिल्दैन; रोकिएको प्रयोगकर्ता तुरुन्तै बाहिर
+- Content-Security-Policy र सबै text escape (XSS बाट सुरक्षित)
+
+---
+
+## सेटअप (करिब १५ मिनेट)
+
+### १. Firebase project बनाउनुहोस्
+1. https://console.firebase.google.com मा जानुहोस् → **Add project** → नाम: `bible-quiz` (Analytics चाहिँदैन)
+2. **Build → Authentication → Get started → Email/Password** खोल्नुहोस् (Enable)
+3. **Build → Firestore Database → Create database** → Location: `asia-south1 (Mumbai)` → **Production mode**
+4. **Project settings (⚙) → Your apps → Web (</>)** → app दर्ता गर्नुहोस् → देखिएको `firebaseConfig` कपी गर्नुहोस्
+
+### २. config.js मिलाउनुहोस्
+`config.js` खोलेर `firebaseConfig` को ठाउँमा आफ्नो config टाँस्नुहोस्। चर्चको नाम/ठेगाना पनि यहीँ छ।
+
+### ३. Security Rules राख्नुहोस् (अति जरुरी!)
+Firestore → **Rules** ट्याब → भएको सबै मेटाएर `firestore.rules` फाइलको पूरै सामग्री टाँस्नुहोस् → **Publish**
+
+### ४. फोटोहरू राख्नुहोस्
+यही फोल्डरमा:
+- `logo.png` — चर्चको लोगो
+- `developer.jpg` — Gobinda Sunar को प्रोफाइल फोटो (वर्गाकार राम्रो)
+
+### ५. GitHub Pages मा अपलोड
+1. GitHub मा नयाँ repository: `bible-quiz` (Public)
+2. सबै फाइल (`index.html`, `style.css`, `app.js`, `config.js`, `logo.png`, `developer.jpg`) upload गर्नुहोस्
+3. **Settings → Pages → Branch: main → / (root) → Save**
+4. केही मिनेटमा लिङ्क आउँछ: `https://<username>.github.io/bible-quiz/`
+5. Firebase → Authentication → **Settings → Authorized domains** मा `<username>.github.io` थप्नुहोस्
+
+### ६. पहिलो एडमिन बनाउनुहोस्
+1. आफ्नो लिङ्क खोलेर सामान्य रूपमा दर्ता गर्नुहोस्
+2. Firebase Console → Firestore → `users` → आफ्नो नामको document खोल्नुहोस्
+3. `role` को मान `user` बाट **`admin`** बनाउनुहोस् → Update
+4. एप रिफ्रेस गर्नुहोस् — एडमिन प्यानल खुल्छ। अरूलाई एप भित्रैबाट एडमिन बनाउन सकिन्छ।
+
+### ७. चर्च वेबसाइटमा लिङ्क राख्नुहोस्
+```html
+<a href="https://<username>.github.io/bible-quiz/" target="_blank" rel="noopener"
+   style="display:inline-block;padding:12px 22px;border-radius:12px;background:#0b1f4b;color:#e8c75a;font-weight:700;text-decoration:none">
+  📖 बाइबल क्विज खेल्नुहोस्
+</a>
+```
+
+---
+
+## धेरै प्रश्न एकैपटक राख्ने ढाँचा
+प्रत्येक प्रश्नबीच एउटा खाली लाइन:
+```
+१. परमेश्वरले संसार कति दिनमा सृष्टि गर्नुभयो?
+क) ४ दिन
+ख) ६ दिन
+ग) ७ दिन
+घ) १० दिन
+उत्तर: ख
+
+२. येशूको जन्म कुन सहरमा भयो?
+क) नासरत
+ख) यरूशलेम
+ग) बेथलेहेम
+घ) कफर्नहुम
+उत्तर: ग
+```
+
+## लागत
+Firebase को निःशुल्क (Spark) योजनामा दैनिक ५०,००० पढाइ र २०,००० लेखाइ पाइन्छ — चर्चको क्विजका लागि (सयौं जना एकैपटक) पर्याप्त छ।

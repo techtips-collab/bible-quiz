@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// ============================================================
+//  बाइबल क्विज — Firestore सुरक्षा नियम
+//  - प्रयोगकर्ताले आफ्नो मात्र डाटा पढ्न सक्छन्
+//  - सही उत्तर (keys) पेश गर्नुअघि कसैले पढ्न सक्दैन
+//  - प्रश्नहरू क्विज सुरु हुनुअघि लुकेका रहन्छन्
+//  - एक व्यक्तिले एक क्विज एक पटक मात्र, तोकिएको समयभित्र पेश गर्न सक्छ
+//  - भूमिका (role) र रोक (blocked) एडमिनले मात्र बदल्न सक्छ
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uPath() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+    function hasProfile() { return signedIn() && exists(uPath()); }
+    function uDoc() { return get(uPath()).data; }
+    function active() { return hasProfile() && uDoc().blocked != true; }
+    function isAdmin() { return active() && uDoc().role == 'admin'; }
+    function quiz(id) { return get(/databases/$(database)/documents/quizzes/$(id)).data; }
+    function ownId(docId) {
+      return docId.split('_').size() == 2 && docId.split('_')[1] == request.auth.uid;
+    }
+    function validProfile(d) {
+      return d.name is string && d.name.size() >= 2 && d.name.size() <= 60
+        && d.address is string && d.address.size() >= 2 && d.address.size() <= 100
+        && (!('phone' in d) || (d.phone is string && d.phone.size() <= 15));
+    }
+
+    // ---------- प्रयोगकर्ता ----------
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'address', 'phone', 'email', 'role', 'blocked', 'createdAt'])
+        && request.resource.data.role == 'user'
+        && request.resource.data.blocked == false
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && validProfile(request.resource.data);
+      allow update: if isAdmin()
+        || (request.auth.uid == uid && active()
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'blocked', 'email', 'createdAt'])
+            && validProfile(request.resource.data));
+      allow delete: if isAdmin() && request.auth.uid != uid;
+    }
+
+    // ---------- क्विज विवरण ----------
+    match /quizzes/{qid} {
+      allow read: if isAdmin() || (active() && resource.data.status in ['live', 'closed']);
+      allow write: if isAdmin();
+    }
+
+    // ---------- प्रश्नपत्र (सुरु समयपछि मात्र देखिने) ----------
+    match /papers/{qid} {
+      allow read: if isAdmin()
+        || (active() && quiz(qid).status in ['live', 'closed'] && request.time >= quiz(qid).startAt);
+      allow write: if isAdmin();
+    }
+
+    // ---------- सही उत्तर (आफ्नो उत्तर पेश गरेपछि मात्र) ----------
+    match /keys/{qid} {
+      allow read: if isAdmin()
+        || (active()
+            && exists(/databases/$(database)/documents/submissions/$(qid + '_' + request.auth.uid))
+            && (quiz(qid).reveal != 'after_end' || request.time > quiz(qid).endAt));
+      allow write: if isAdmin();
+    }
+
+    // ---------- क्विज सुरु गरेको रेकर्ड ----------
+    match /attempts/{aid} {
+      allow get: if signedIn() && (isAdmin() || ownId(aid));
+      allow list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if active()
+        && request.resource.data.keys().hasOnly(['uid', 'quizId', 'name', 'startedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && aid == request.resource.data.quizId + '_' + request.auth.uid
+        && request.resource.data.name == uDoc().name
+        && request.resource.data.startedAt == request.time
+        && quiz(request.resource.data.quizId).status == 'live'
+        && request.time >= quiz(request.resource.data.quizId).startAt
+        && request.time <= quiz(request.resource.data.quizId).endAt;
+      allow delete: if isAdmin();
+    }
+
+    // ---------- उत्तर पेश ----------
+    function validSubmission(sid) {
+      let d = request.resource.data;
+      let q = quiz(d.quizId);
+      let att = get(/databases/$(database)/documents/attempts/$(sid)).data;
+      return d.keys().hasOnly(['uid', 'quizId', 'name', 'address', 'answers', 'tabSwitches', 'auto', 'submittedAt'])
+        && d.uid == request.auth.uid
+        && sid == d.quizId + '_' + request.auth.uid
+        && d.name == uDoc().name
+        && d.submittedAt == request.time
+        && d.answers is list && d.answers.size() == q.count
+        && d.tabSwitches is int
+        && q.status in ['live', 'closed']
+        && request.time <= q.endAt + duration.value(2, 'm')
+        && request.time <= att.startedAt + duration.value(q.durationMin * 60 + 120, 's');
+    }
+    match /submissions/{sid} {
+      allow get: if signedIn() && (isAdmin() || ownId(sid));
+      allow list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if active() && validSubmission(sid);
+      allow delete: if isAdmin();
+      // update कसैलाई पनि छैन — एक पटक पेश भएपछि बदल्न मिल्दैन
+    }
+  }
+}
