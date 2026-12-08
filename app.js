@@ -2,15 +2,15 @@
 //  बाइबल क्विज — Revival Harvest Church
 //  Developer: Gobinda Sunar (+9779809860090)
 // ============================================================
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   signOut, sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, query, where,
   onSnapshot, serverTimestamp, Timestamp, writeBatch
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 import { firebaseConfig, CHURCH, DEVELOPER } from "./config.js";
 
 const fb = initializeApp(firebaseConfig);
@@ -619,6 +619,20 @@ async function quizEditor(qid) {
         <option value="closed" ${q.status === "closed" ? "selected" : ""}>बन्द</option></select></div>
       <div class="field" style="display:flex;align-items:flex-end"><label class="check"><input type="checkbox" name="shuffle" ${q.shuffle ? "checked" : ""}> प्रत्येकलाई प्रश्नको क्रम फरक</label></div></div>
     </div>
+    <div class="card" style="border:2px solid #c9a227;background:linear-gradient(180deg,#fffaf0,#fff)">
+      <h2 style="margin:0 0 4px;color:var(--navy)">✨ स्वतः प्रश्न बनाउनुहोस्</h2>
+      <p class="muted" style="margin:0 0 12px;font-size:14px">माथि <b>बाइबल पुस्तक</b> र <b>अध्याय</b> छान्नुहोस्, अनि बटन थिच्नुहोस् — प्रश्न, ४ विकल्प र सही उत्तर आफैं तयार हुन्छन्।</p>
+      <div class="grid2"><div class="field"><label>पद (ऐच्छिक)</label><input id="aiVerse" maxlength="30" placeholder="जस्तै: १-२० (खाली = पूरै अध्याय)"></div>
+      <div class="field"><label>कठिनाइ</label><select id="aiLevel">
+        <option value="mixed">मिश्रित (सजिलो + मध्यम + कठिन)</option><option value="easy">सजिलो (बालबालिका / नयाँ विश्वासी)</option>
+        <option value="medium">मध्यम</option><option value="hard">कठिन (गहिरो अध्ययन)</option></select></div></div>
+      <div class="grid2"><div class="field"><label>प्रश्न संख्या</label><input id="aiN" type="number" min="5" max="50" value="25"></div>
+      <div class="field"><label>पहिलेका प्रश्न</label><select id="aiMode"><option value="replace">सबै बदल्ने</option><option value="add">पछाडि थप्ने</option></select></div></div>
+      <details style="margin-bottom:10px"><summary style="cursor:pointer;font-size:14px">📖 अध्यायको नेपाली पाठ टाँस्नुहोस् (ऐच्छिक — झन् सही प्रश्नका लागि)</summary>
+        <div class="field" style="margin-top:8px"><textarea id="aiText" rows="6" maxlength="60000" placeholder="बाइबलबाट अध्यायका पदहरू यहाँ टाँस्नुभयो भने प्रश्न ठीक यही पाठबाट मात्र बन्छन्।"></textarea></div></details>
+      <button type="button" class="btn primary" data-act="ai-gen" style="width:100%">✨ <span id="aiBtnN">२५</span> प्रश्न स्वतः बनाउनुहोस्</button>
+      <p class="muted" style="margin:8px 0 0;font-size:13px">⚠️ बनेका प्रश्न सुरक्षित गर्नुअघि एकपटक पढेर जाँच्नुहोस् — चाहेमा तल सम्पादन गर्न सकिन्छ।</p>
+    </div>
     <h2 class="sec-t">प्रश्नहरू (<span id="qCount"></span>)</h2>
     <details class="bulk"><summary>📋 धेरै प्रश्न एकैपटक टाँस्नुहोस् (Bulk import)</summary>
       <p class="muted" style="font-size:14px">प्रत्येक प्रश्नबीच एउटा खाली लाइन छोड्नुहोस्। ढाँचा:</p>
@@ -670,6 +684,29 @@ async function quizEditor(qid) {
   A["bulk-add"] = () => doBulk(false);
   A["bulk-replace"] = async () => { if (await confirmBox("सबै बदल्ने?", "अहिलेका सबै प्रश्न हटेर टाँसिएका प्रश्न मात्र रहनेछन्।", "बदल्नुहोस्", true)) doBulk(true); };
   A["ed-back"] = async () => { if (await confirmBox("फर्कने?", "सुरक्षित नगरेका परिवर्तन हराउनेछन्।", "फर्कनुहोस्")) renderAdmin("quizzes"); };
+
+  /* ---- ✨ स्वतः प्रश्न ---- */
+  $("#aiN").addEventListener("input", () => { $("#aiBtnN").textContent = np(clampN($("#aiN").value)); });
+  A["ai-gen"] = async () => {
+    const book = f.book.value, chapter = f.chapter.value.trim(), verse = $("#aiVerse").value.trim();
+    const n = clampN($("#aiN").value), level = $("#aiLevel").value, mode = $("#aiMode").value, text = $("#aiText").value.trim();
+    if (book !== "सम्पूर्ण बाइबल" && !chapter && !text) { f.chapter.focus(); return toast("कृपया अध्याय लेख्नुहोस् (जस्तै: ३ वा १-५)।", "warn"); }
+    const maxCh = +(f.book.selectedOptions[0]?.dataset.ch || 0);
+    const nums = toAscii(chapter).match(/\d+/g)?.map(Number) || [];
+    if (maxCh && nums.some(c => c < 1 || c > maxCh)) return toast(`${book} मा ${np(maxCh)} अध्याय मात्र छन्।`, "warn");
+    const filled = Qs.filter(x => x.q.trim() || x.options.some(o => o.trim()));
+    if (mode === "replace" && filled.length && !(await confirmBox("प्रश्न बदल्ने?", `अहिलेका ${np(filled.length)} प्रश्न हटेर नयाँ ${np(n)} प्रश्न आउनेछन्।`, "बदल्नुहोस्", true))) return;
+    busy(true, `✨ ${book} ${chapter ? "अध्याय " + chapter : ""} बाट ${np(n)} प्रश्न तयार हुँदैछ… (३०–६० सेकेन्ड)`);
+    try {
+      const out = await aiQuestions({ book, chapter, verse, level, text, n });
+      Qs = mode === "replace" ? out : [...filled, ...out];
+      drawQs();
+      if (!f.title.value.trim()) f.title.value = `${book}${chapter ? " अध्याय " + chapter : ""}${verse ? ":" + verse : ""} क्विज`.slice(0, 100);
+      busy(false);
+      toast(out.length < n ? `${np(out.length)} प्रश्न मात्र बन्यो — बाँकी हातैले थप्नुहोस् वा फेरि थिच्नुहोस्।` : `${np(out.length)} प्रश्न तयार भयो! जाँचेर सुरक्षित गर्नुहोस्। ✅`, out.length < n ? "warn" : "ok");
+      $("#qEd").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) { busy(false); console.error(e); toast(aiErrMsg(e), "err"); }
+  };
   drawQs();
 
   f.addEventListener("submit", async e => {
@@ -700,6 +737,74 @@ async function quizEditor(qid) {
       busy(false); toast("क्विज सुरक्षित भयो! ✅", "ok"); renderAdmin("quizzes");
     } catch (er) { busy(false); onErr(er); }
   });
+}
+
+/* ===================== ✨ AI प्रश्न निर्माण (Firebase AI Logic + Gemini) ===================== */
+const AI_MODEL = "gemini-2.5-flash";
+const clampN = v => Math.max(5, Math.min(50, parseInt(toAscii(String(v))) || 25));
+const toAscii = s => String(s).replace(/[०-९]/g, d => NPD.indexOf(d));
+let aiModel = null;
+async function getAiModel() {
+  if (aiModel) return aiModel;
+  const { getAI, getGenerativeModel, GoogleAIBackend } = await import("https://www.gstatic.com/firebasejs/12.4.0/firebase-ai.js");
+  const ai = getAI(fb, { backend: new GoogleAIBackend() });
+  aiModel = getGenerativeModel(ai, {
+    model: AI_MODEL,
+    generationConfig: { responseMimeType: "application/json", temperature: 0.7 },
+    systemInstruction: "You are a careful Nepali Bible teacher who writes Bible quiz questions for a Nepali church. You only ask about facts that are clearly stated in the given Bible passage. You write everything in correct, natural Nepali (Devanagari) using names and terms as they appear in the Nepali Bible (पवित्र बाइबल)."
+  });
+  return aiModel;
+}
+const LEVEL_TXT = { mixed: "a mix: about 40% easy, 40% medium, 20% hard", easy: "easy (for children and new believers)", medium: "medium", hard: "hard (detailed study questions)" };
+function aiPrompt({ book, chapter, verse, level, text, n, avoid }) {
+  const scope = book === "सम्पूर्ण बाइबल" ? "the whole Bible (mix Old and New Testament)" : `the book "${book}"${chapter ? `, chapter(s) ${chapter}` : ""}${verse ? `, verse(s) ${verse}` : ""}`;
+  return `Create exactly ${n} multiple-choice quiz questions from ${scope} of the Nepali Bible.
+${text ? `Use ONLY this passage text as the source:\n"""\n${text.slice(0, 60000)}\n"""\n` : ""}
+Rules:
+- Everything (question, options, reference) must be in Nepali Devanagari script; use Nepali digits (०-९).
+- Each question has exactly 4 options. Exactly ONE is correct according to the passage.
+- The 3 wrong options must be similar and believable (same type: names vs names, numbers vs numbers, places vs places), taken from the same book where possible.
+- Do NOT use "माथिका सबै", "कुनै पनि होइन", or trick wording. Keep options short.
+- Cover the passage from beginning to end; no two questions about the same fact.
+- Difficulty: ${LEVEL_TXT[level] || LEVEL_TXT.mixed}.
+- "ref" is the verse reference, e.g. "उत्पत्ति १:३".
+${avoid?.length ? `- Do NOT repeat these questions:\n${avoid.map(x => "  * " + x).join("\n")}` : ""}
+Return ONLY JSON: {"questions":[{"q":"...","options":["...","...","...","..."],"answer":0,"ref":"..."}]} where "answer" is the 0-based index of the correct option.`;
+}
+function aiClean(raw, seen) {
+  let data; try { data = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch { return []; }
+  const list = Array.isArray(data) ? data : data?.questions || [];
+  const out = [];
+  for (const x of list) {
+    const q = String(x?.q || "").trim(), ref = String(x?.ref || "").trim();
+    const opts = Array.isArray(x?.options) ? x.options.map(o => String(o ?? "").trim().replace(/^[(\[]?\s*([कखगघ]|[a-dA-D])\s*[)\].।:\-]\s*/, "")) : [];
+    const a = Number(x?.answer);
+    if (!q || opts.length !== 4 || opts.some(o => !o) || new Set(opts).size !== 4 || !(a >= 0 && a <= 3)) continue;
+    const k = q.replace(/\s+/g, ""); if (seen.has(k)) continue; seen.add(k);
+    // सही उत्तरको स्थान अनियमित बनाउने (सधैं "क" नपरोस्)
+    const order = seededShuffle([0, 1, 2, 3], (Math.random() * 4294967296) >>> 0);
+    out.push({ q: (ref && !q.includes(ref) ? `${q} (${ref})` : q).slice(0, 500), options: order.map(i => opts[i].slice(0, 200)), a: order.indexOf(a) });
+  }
+  return out;
+}
+async function aiQuestions(opt) {
+  const model = await getAiModel();
+  const seen = new Set(), out = [];
+  for (let tries = 0; tries < 3 && out.length < opt.n; tries++) {
+    const need = opt.n - out.length;
+    const res = await model.generateContent(aiPrompt({ ...opt, n: need, avoid: out.map(x => x.q).slice(-40) }));
+    out.push(...aiClean(res.response.text(), seen).slice(0, need));
+  }
+  if (!out.length) throw new Error("empty");
+  return out;
+}
+function aiErrMsg(e) {
+  const m = String(e?.message || e?.code || e);
+  if (/api-not-enabled|not been used|SERVICE_DISABLED|firebasevertexai|firebaseml|PERMISSION_DENIED|403/i.test(m)) return "Firebase Console मा \"AI Logic\" (Gemini Developer API) सक्रिय गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।";
+  if (/429|quota|RESOURCE_EXHAUSTED/i.test(m)) return "AI को दैनिक/मिनेट सीमा पुग्यो। एक-दुई मिनेटपछि फेरि प्रयास गर्नुहोस्।";
+  if (/network|fetch|Failed to fetch|unavailable/i.test(m)) return "इन्टरनेट जडान जाँच गर्नुहोस्।";
+  if (/empty/.test(m)) return "प्रश्न बन्न सकेन। अध्याय जाँचेर फेरि प्रयास गर्नुहोस्।";
+  return "स्वतः प्रश्न बनाउन समस्या आयो। फेरि प्रयास गर्नुहोस्।";
 }
 
 function parseBulk(txt) {
