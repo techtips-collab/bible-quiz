@@ -1,31 +1,529 @@
 <!doctype html>
 <html lang="ne">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1f4b">
-  <meta name="description" content="रिभाइभल हार्भेस्ट चर्च — नेपाली बाइबल क्विज">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>बाइबल क्विज | Revival Harvest Church</title>
-  <link rel="icon" href="logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>रिभाइभल हार्भेस्ट चर्च, सुतैया</title>
+<meta name="theme-color" content="#43291b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RHC सुतैया">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#43291b;--orange:#f26a0a;--bg:#faf6f2;--card:#fff;--text:#2b1d15;--muted:#7d6b60;--line:#eadfd6;--green:#1e7d46;--red:#b3362b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Devanagari","Mukta","Kohinoor Devanagari",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:var(--brown);color:#fff;display:flex;gap:12px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--orange)}
+header img{width:46px;height:46px;border-radius:12px;background:#fff;object-fit:contain}
+header h1{font-size:16px;line-height:1.35}header small{opacity:.8;font-size:12px}
+header .grow{flex:1;min-width:0}
+.iconbtn{background:none;border:0;color:#fff;position:relative;padding:6px;cursor:pointer}
+.badge{position:absolute;top:0;right:0;background:var(--orange);color:#fff;border-radius:9px;font-size:11px;min-width:18px;padding:0 4px}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:18px;margin:6px 0 12px}h3{font-size:15px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(67,41,27,.05)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:10px}
+.stat{margin:0}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:20px}
+.verse{background:linear-gradient(135deg,var(--brown),#6b3f26);color:#fff;border:0}
+.verse small{color:#ffc79c}
+.in{color:var(--green)}.out{color:var(--red)}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button.b{font:inherit;font-size:14px;background:var(--orange);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+button.b.alt{background:#f3e9e1;color:var(--brown)}button.b.del{background:#fbe9e7;color:var(--red)}
+button.b.sm{font-size:12px;padding:5px 10px}
+.tag{display:inline-block;font-size:11px;border-radius:8px;padding:1px 8px;background:#f3e9e1;color:var(--brown)}
+.tag.pending{background:#fff0d6;color:#8a5a00}
+label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+textarea{min-height:80px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{background:none;border:0;font:inherit;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;cursor:pointer}
+nav button.on{color:var(--orange);font-weight:700}
+svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.menu button{font:inherit;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 6px;color:var(--brown);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.menu svg{color:var(--orange)}
+#modal{position:fixed;inset:0;background:rgba(30,18,10,.55);display:none;z-index:20;align-items:flex-end;justify-content:center}
+#modal.open{display:flex}
+#modal form{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+#auth{max-width:420px;margin:0 auto;padding:30px 16px;text-align:center}
+#auth img{width:130px}#auth .card{text-align:left;margin-top:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--brown);color:#fff;border-radius:10px;padding:10px 16px;display:none;z-index:30;max-width:90%}
+canvas.preview{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.hide{display:none!important}
+</style>
 </head>
 <body>
-  <div id="app">
-    <div class="splash">
-      <div class="spinner"></div>
-      <p>बाइबल क्विज लोड हुँदैछ…</p>
-    </div>
-  </div>
-  <div id="toast" aria-live="polite"></div>
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"></div>
-  <div id="busy" class="busy hidden"><div class="spinner"></div><p id="busyText">कृपया पर्खनुहोस्…</p></div>
-  <noscript>यो एप चलाउन JavaScript खुला हुनुपर्छ।</noscript>
-  <script type="module" src="app.js"></script>
+<div id="auth"></div>
+<div id="app" class="hide">
+<header><img class="logo" alt="लोगो"><div class="grow"><h1 id="cname"></h1><small id="who"></small></div><button class="iconbtn" id="bell" data-a="bell" aria-label="नोटिफिकेसन"></button></header>
+<main id="view"></main>
+<nav></nav>
+</div>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const LOGO='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAFoAWgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9U6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAopM0tABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXkn7WWp3mjfs5+Pb2wupbK8h05mingco6HcOQRyDXrdeNftjnH7MfxD/7Bjf+hLUy2ZUd0fkn8LPi745u/ib4Ugm8Ya5NDJqdsrxyahKVYGQAgjPIr90F6V+Afwj/AOSq+Ef+wrbf+jBX7+L90Vy4dtp3O3FpJxsLRRRXYcAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXjP7Y//JsXxD/7Bjf+hLXs1eM/tkf8mxfEP/sGN/6EtTLZlR+JH40fCT/kqvhH/sK23/owV+/i/dFfgD8Jv+SqeEf+wpbf+jBX7+p90VyYbqd2M3j6DqKKK7TzwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvGf2yP8Ak2L4h/8AYMb/ANCWvZq8Z/bI/wCTYviH/wBgxv8A0JamWzKj8SPxn+E3HxU8I/8AYVtv/Rgr9/F6V+Afwm5+KfhH/sK23/owV+/ifdFcmG6ndjN4jqKKK7TzwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoor4V/b3/ar+IPwG+IegaT4S1C1tLK7043Eqz2yykv5hGcnpxUTmoLmZcIOb5UfdVFfjt/w8e+Nw/5jenf+ACf40f8ADx/42/8AQa07/wAAE/xrD6zA6vqlQ/Ymivx2/wCHj/xs761p/wD4AL/jR/w8f+Nn/Qa0/wD8AEo+sQD6pUP2Jor8df8Ah4/8bf8AoNad/wCACUv/AA8e+Nv/AEG9P/8AABf8aPrEA+qVD9iaK/Hb/h498bf+g1p//gAv+NJ/w8e+Nv8A0G9P/wDABf8AGj6zAPqlQ/YqvGf2x+f2Y/iGP+oY3/oS1+bf/Dx342/9BvT/APwXrWF46/bq+LXxF8Jap4a1rVbObS9Rh8i4SOyVWZcg4B7dKTxEGtBxwtRNM8o+Ev8AyVPwj2/4mlt/6MFfv4n3RX88eiapc6Bq9nqdk4S6s5lnhcjdtZTkcfUV9Jr/AMFHfjcoAOtaf6f8eC1z0KsYJ3OnEUZ1JKx+xdFfjt/w8e+Nv/Qb07/wASk/4eO/G3/oN6f/AOACf411fWKZyfVah+xVFfjr/wAPHfjb/wBB3T//AAXp/jR/w8f+NvT+2tP/APABf8an6zTH9UqM/YquH+Jfxb0b4aWa/a/MvtUljeW30u0+aeZUGXYDsoHJJ4r8vNC/4KCfHzxFq1rpunX9nfXt04jhgi01SzsegAzX3h8J/gxqfhDwR4m8ZfEG/Ot+Pda06Vr+5b7lpF5ZIgiHRQB1x1NbRqKaujGdJ03aR75oOs2/iHRLHU7Vt1veQJOh9mGavV+N2mft+/F3wbYR6FpWr2I02w3QW/mWSu4QMQoJzzxVkf8ABSH42df7a0//AMF6f41l9YgaLC1HqfsTRX47/wDDyL42D/mMad/4L0/xr70/Ys+O3iT4wfA3UPFni6eG5v7W8ni3wQiJSiAEDA+tVGvCWxEqE4LU+lKK5n4f+PdO+Ifh+LU9PbAJKSRE/NG46g101aQnGpFTg7pmU4SpycZqzQUUUVoQFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAJXz7+0V+xj4W/aQ8TafrWu6rqNjPZW32WNLMqFK7t2TnvzX0HRUyipKzKjJxd4nxGP8AglN8O/8AoY9b/NKX/h1P8O/+hj1v80r7borP2MOxr7er/MfEn/Dqj4d9/EWt/mlH/Dqb4df9DFrn/fS19t0Uexp9g9vU/mPiT/h1N8Ov+hi1v/vpKP8Ah1N8Of8AoYtb/NK+26KPYw7B7ep/MfEn/Dqb4c/9DFrf5pR/w6m+HX/Qxa3+aV9t0Uexh2D29T+Y+JP+HU3w6/6GLW/++krgfj1/wTl8D/C34QeKPFena7q097pVobiOOYrscggYP51+jNeM/tkf8mxfEP8A7Bjf+hLUypQSehUa1RyV2fiv4J0OLxP4x0TSZnaKG+vIrZmT7yhmAJHvzX6Zp/wSp+HZAz4j1wn/AHlr83PhKM/FPwl/2Fbb/wBGCv39X7ornw8IyTujrxNSUGuVnxL/AMOp/h1/0MWufmlB/wCCU/w6/wChi1z/AL6Svtl5FjQu7BVAyWJwBXhvxo/bK+GnwWgliv8AWo9U1ZQdmm6awlkLdgxHC/jXS6dNbo41Vqy0TPE7n/glf8NLOCSafxNrEMKDc0kjoqqO5JPSvjT42fCX4d6f42tPBXwjvtX8Za683kyy8NAG6bUx1926V7FrHxY+Nn7emvnw/wCFrOTw74MZ8TmJikKpnGZZf4z/ALIr7S/Zq/ZG8Jfs66SklrEuqeJZUxc6vMg3n1VB/CtZeyhPZG3tJ0/iepwn7G37E+n/AANsYfEniSOK/wDGc8eRnDJZA/wp/tepr1H9rX4iQ/DL4AeLtWeRUnktGtLdSeXkkG0Ae+CT+Fet3d3BYW0txcSpBBEpd5JGwqgdSTX5iftLfGSX9r74+eFvht4Sd7jwxa34jaWMnbcvn95Kf9lQCBWztCPKjCN6kuZne/C3/gmZ4L8ZfDrw9rmr67rEOo6jZR3M8URUIjOMkCup/wCHU/w5H/Mw63j/AHlr7P0bTItF0iy0+AYhtYUgQeyqAP5Vco9lDqg9vUWzPiX/AIdT/Dn/AKGLXPwZa9TsPhPon7K/7PPiDQtFvbq7t5WkkSS7YbzJJgYGO3FfQ9fLX7T/AIufxb4n0rwPpp81hMrTFDnLtwF/DrXj5rWhg8LKUV70tF6vQ9fKqNTHYuEW/djq/JLU88+EHjfVPhD4psLi/SWPRNTRS6MPlZScBx7ivuK0uor62iuIHEkMqhlZTkEGvHvi18HoNf8AhTa2drGBqGkW6tAyjk7V+YfjWT+yl8RX13w9P4cvZM3mm/6oseWjP+Brxcp9rlVdZfXd4yV4t9+qPdziVLOKDzKhG0oO0ku3RnvtFJS19wfCBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRSVga98QPDXhjA1XXbCwYnAWa4UMfwzmgDoKK421+J+n6uxXSbLUdTAGRLHaskTD1EjYU/nVKX4w6UL02NujX+pqQrafZETzIT/AH9mVX6k0Ad/XjP7ZB/4xj+IXOP+JY3/AKEtb/jr4vW/w18I3XibxUkHh/S4ELCO4mD3EjdkVV4LH2NfmB8e/wBq/wAf/tWeIG8MeHra7i8PzSlbXRrBD51wuesuOv06VhUqKKt1N6VNyd+h86eEdeHhjxRo+seV5/2C7iuTGTjdtYHGfwr7P8Wf8FWfGV7GyaB4X0vS85AkuZGmYe+OBUvwY/4JeeIvEEdvqHj7Vo9BtJFDNp9n+8ucehb7qn86+vvhz+wz8IfhwI3g8NJq92g/4+dWbz2P4H5f0rmpU6qXY7a1WjK2l7H5yzfF/wDaG/acv/7P0+91vUbeY4NtpcbQQKDxyygcfU19D/Ab/gmC32i31j4o6j5xBDnRrN87j/00k7/hX6B6ToOm6DbLb6bYW2nwL0jtYVjUfgBV+umNJfadzklWdrRVjG8J+D9F8C6Jb6RoOm2+l6bAu2O3tkCqP8T71yPxY/aC8DfBewafxNrkFvc4zHYRN5lxKfRUHNdT4r8MSeKrT7I2q3um2rcSCwcRvIPQvgkD6YNcz4e/Z+8AeG7g3MHhu0vL0ncbzUQbqcn13yZNbW7HPfXU+APj5+0J8Yv2oLG70zwR4R1jR/BCBmmlSFle4QDJMrngLgZwK9g/4Jrfs86R4e8DxfEq6kF7rmqeZBbqy8WkauVYA9ySOTXdf8FAfjRa/CD4JXWiabJHba54gU2dtHEApSL/AJaPgdBjj8a7X9iTw7L4Z/Zk8E20wKyS2pucHqBIxYfzrBRXOdDk/Z6aI9zoqjrmtWvh7SbrUbyQR21uhdyfbsPesrQvEjv4QGuaqPsaPG1yUfjy4+oB98VcqkYuzfmYqEpapeRk/F/4lW3w18KT3jEPfSgx20OeWc9/oK8N/Zn8D3njDxTd+N9aUyqkjGF3/wCWkpPLD2FctdnWP2lfimVj8yPRoGwD2hiB6/7xr7D8O6BZ+GNHtdNsYhFbW6BFA747n3r43Dc+dY36zJfuab93zfc+2xDjkeA+qwf7+qve/ux7Gg6B0ZWGVIwRXxtIT8Jf2ksqfKs5rnkDgGOT/AmvsuvkT9sCzWx8c6JfJ8rzQYLDrlWyP510cSx9nh4YqO9OSZhwxL2mJqYSXw1ItP7rn1yjB0Vh0IyKdWZ4YujfeHdMuG+9LbxufxUVp19ZCXPBS7nyE48knHsFFFFWQFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUVFc3UNlbyT3EqQwxgs8kjBVUepJr4v/AGh/+CjWieDri48PfDm2XxT4gyYvtgBa3if0AHLn6cVMpKO5UYuWx9q0ma/HrxH8R/2pPiDcnU3XxbHDJ8yJp9q9vGB7KoFZunftWftB/CCWSDUdW1aLcNpj1u1LgHHUFx2rF1rbo6Pq7fVH67+M/iB4d+HulSal4i1i00i0QZL3MoXPsB1J9hXzRrH7eI8a6w2hfB3wdqHjrUidhvHQw2kfbcSe31xXyV+zR4X0b9rr4mXFz8WvH91d6grhrfRZJDGbvvhWzgAf3RzX6l+CPh94c+HOiw6V4b0i10mxiUAR20YXPuT1J9zVxk56rYylFQdnueE6P8GvjD8TTHffEb4hTeGrV/mOg+FAIgB6NMfm9jitjxmvwZ/ZZ0Ia1rFnaJqGP3L3P+lX90/+yWJYnPfpUP7V37Xehfs7aJ9jtzHqvi+7T/RdNVv9XnpJJ6L7d68k/Zg/Zs8QfFTxBD8YfjLLJquq3B8/StKuf9XAp5VynQD0X8ad9bISWl5bHeeEbb4mftNvFqmuvdfDj4dsd1vpFi2y+v07ea/VFI7DB5r1vxBq3gP9mb4d3eqSw2uhaPaISVjA8yd8cDPV2J9a0viv8XvC/wAE/CM+ueI7+KytYUIhgBAkmYDhEXua/M/Xb74m/wDBRH4pLDYW82m+EbOUrHvyLazjz95z/HIRSlLl0W5UI8zu9EYXjHxh8RP2/vjLFpmlQSw6PFJi2tcnyLKHPMsnYsR/hX6O/s6fss+Ef2efD8UOm2yX2uyKPtWrzoDLI3cL/dX2FbXwE+AHhn9n7wdDoug24a4YBru+kGZbiTHJJ7D0HavTqUKdveluOpU5lyx2EpaKK2MAooprOqDLEKB3PSgB1cv8SPiNofwq8Iah4j8QXiWen2cZdiT8znsqjuSa8y+Of7Y/w8+BtlNHe6nHq+uAHytJsHDyM3oxHC/jX5mfE/4z/EL9tT4nabo0MbrFcz+XpujQNiOEE8s3qQOrGsZ1FHRbm9Ok5PXY1b/VvFH7d/7TVogilisJJgqRryljZqeSfQkfqa/YTQtHt/D2i2OmWiCO1s4EgjUDGFUAD+VeNfsrfsuaJ+zh4QEMQS98SXqBtQ1Ejlj/AHF9FFel/EvxpB4C8HX+rTMN8aFYl/vOeFH51m5KhCVWp0NOV16kaVJb6I8/8dao/wASviVp/guzcnS9PYXmpuvRiD8sZ/GsX9pbxddXI03wFoWWvdRZRMkXVUzgL7A/yrX/AGedJbR/BOpeLdVOb7VXe7llfr5YzgfSuc+A2nn4i/EbxF46vQXSKYw2e7pg9x9BXzNaVTE040l8VZ6+Uf8Ahj6ajCnhqsqrV40F983/AMH8j1f4S/DSz+GfheGxhAe7kAe4mxy7/wCAruKKK+poUYYemqVNWSPla1aeIqSq1HeTCvkj9r24F7440KyjBaSOHoOclmx/SvrV2CKWJwAMnNfJNnav8Xv2lZp1Xz9M02bLN2Cx9Pzavm+IU61CGFjvOSX6s+n4aaoYmeLl8NOLf3qyPqfw7amx0HT7fGPLgRcfRRWjSKAqgAYA4pa+ohHkio9j5OUuaTl3CiiirJCiiigAooooAKKKKACiiigAooooAKKKKACiiigArzb4/fFu6+Cnw9u/E9t4cvPEotyA9vZnBQf32/2R3xXpNRzwR3ULxTRrLE4KsjjKsD1BFJjR+SWt/tC/E79tbx9ZeCotXt/CmhXsnz20U3lRIncuxIL/AE9a/Qb4D/soeAfgbosCaXpcGo6uUHn6vdoJJZWxyVJ+6PYV8W/8FEPhF8LPhneWmq+Grs6L4yvJd76PYN+7Kd5CBzH+HWvJ/wBnX9uTx18F9UtbTUb+bxJ4ZZws1jeuXeJM9Y3PIPtXGqijPlmd7g5006eiP2TVAqgKAoHQDgVl694U0bxRZyWmr6XaajbyDDR3MKuCPxFUPh18QtF+KXg7TfEugXK3WmX0YkjYHlT3Vh2IPBFdLXZozg1R8J/tJ/8ABO2zvFPif4SA6Frls3nHTI5CqSMOQYm/gb26V5h4Y/4KBfE34KaFqHhH4g+GJb3XrSBorK9u8xSBwMAycYcD1Ffp3XMeMvhn4V+IVr9n8R+H9P1mPt9rgVyPoetZuH8uhtGp0mrn5I/s6eJvBPjP4zX3j341+KUxbyfaY7W6RpPtUxOQOAflX0+lfX/jv/go/otwTovwo8Mah4w1hh5cLi3ZIE7AhRyw/KvZU/Yo+C6Xxuv+EF08v/cIOwf8BzXpXhH4Z+FPAUAi8PeHtO0dBx/otuqH88ZqYQlHqOc4yd0j4d8G/scfEr9pHxTF4x+OWsT2VlkNFosbfvNnXaAOIx+tfdPgfwFoPw48P2+i+HNMg0vToFAWGBcZ9ye59zW/0pa1UUjKUnIKKKKogK8k8fL8ZtKnlm8HP4Z1u3JJS21VJIJF9t6nB/KvW6KAPjXxP4s/bAuZpIbDwr4asR0EtrN5gH03mvPdf/Z+/a0+LUYg8SeNbXSbGbiSC3u/LUD3VAM/nX6F4paydO+7NVUtsj4I8Bf8Eq9HtbtLzxr4vu9akOC9vZR+UrHuC7EsfrR8JfhD4T8Ift9XGkeD9NGn6X4a0TdMu8uTM4AyWPfDfpX2n8RfHem/DXwVq/iXVplhstPt2mbccbiBwo9STgV8vf8ABPvS7/xh/wAJ78WNYgaO88U6mxti45EC9Me2Tj8KTik0kVzyabbPsQdK+Vf2qfFb+IfFmk+ELR8pG6vMoP3nYgKPy5r6muZ1tbeWZyFRFLEnsBXwpouqN46+PlpeysT9p1LIHoqk4H6V8nxLiXCjTwsXrUkl8up9dwvhlOtVxclpSi38+h9HfGfUk8B/A9rOEbHkgjsowvGCQAf610fwL8NL4Y+GWi2/liOaWETS8clm5rgP2q5BdW3hLS8nZc6iu5R3HA/rXu2nW62lhbwKMLHGqD8BXo4aHNj5vpCKS+ep5OIm4ZfTXWpKUn8tEWKKKrahfwaZZT3dzIIoIULu7HAAHWvoG1FXZ4KTbsjz348/EIeBfBU4gIbU77/R7aMHnLcE/hVD9nb4Zt4E8Ird3qEatqIEs+77yjsv61y3grRbj42/EWTxlqkbDw9pzmLTbdxxIQfv49O9fQQAUYAwBXhYam8XiXjJr3VpH9X8z3sRV+p4b6jDd6z/AEXyCloor3jwAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvEf2q/2ltJ/Zz8Ay3ztHdeIbxTHp2nk8yN/fPoq9a9I+JHj/AEr4X+CdW8T6zMIrDToGmfnBcjoo9STwK/EP4+/GnWfjz8Q7/wASarK/lu5W0tScrbwZ+VAP5+9YVaigvM6aFL2stdi54Y8P+NP2r/jKkHnS6prmrT77i8myUgj7sfRVHT8q+i/20P2JdN+Cvwy8OeI/CkUk6WCC11mUnJkc9JiOwzkflXgXwI/ad8U/s8LqL+F7LS2uL7b51zeW3mSbR/CDngZr0Pxh/wAFEfib468MajoGsWeg3Wm38LQTxtZdQR256iuGLhy+9ud8o1FNcmyPUv8Aglx8aptM8Uap8Or+4Jsr6NryxVzwkq/fUfUc1+mdfgL8JfHt18L/AIkeHvFFozK+nXaTMF/ijz8y/lmv3h8H+KbHxt4X0vXtMlWax1C3S4hdTkFWGf06fhXXh580bdjkxVPllzdzZooorqOIKKKKACiiigAoqG5u4LNA9xNHAhON0jBRn6mnRTxzKGjkWRT3Q5FAElFRyTxwrmR1QerHFcn4p+MHgnwVA82ueKtJ05E+9510mR+AOaV0OzZ19ZfifxRpXg3RLrV9avodO061QyS3E7hVUD/PSvkf4t/8FN/APhJJrTwja3HivURwswHlWoP+8eWH0r4l8XfFP4u/tpeMotIjW61GN5MQ6Vp6lbW3B/ic9OPVqwlWS0jqzohQk9ZaI9d+P3x31z9tz4raP8NPAkdxH4UF0N8qggzgHDTSDsqjOBX6TfDjwLYfDTwPovhjTEC2WmWyW6HGC2Byx9ycmvG/2Rf2S9L/AGcvDRuLox6h4tvkH2y9A4jHXy09h696+iKumna8tzOpJbR2OT+K+qnRfh3r12DgpauAfcjH9a+IPg5ci3+KHhuRyMG6H6g19h/tDMy/CHxAV/55D/0IV8NeHNTOi+IdMv8AjFvOkn5MK/KOLcT7HNMJfZa/ifr/AAbhVXyrGW3en4H1Z+02nl694EuH/wBWNQVT9dwr3+MgouOmK8E/agjOo/D3Qtct/m+y3UU4YdgwFey+EdXj13wxpd/E4dJ7dH3D6c195g5JY6vH+ZRa+4/OcXFvAUJdnKP43NivK/i2154z1Sw8Daa5RLsCfU5lP+qtgen1Y8V6pXOeH9G/s+71XWL1Qt5eSEsx/giXhV/mfxr2K8PaR5Hs9/Q8ijP2cudbrb1Oa+IXjDS/gj8P0W0iRHjQW9lbLxubHB+nc1w/wG/aJHi2UaJ4jlSLVSx8ifos3t9a8M+PfxHk+IXjm48qQ/2bZEwW654OD8zfia82hlltpUlikaOVDuV1OCDX4/mHF08Nmahh/wCFDRrufteW8F0sVlXPiXatPVPt2/4J+necjNLXhn7O3xwXxtYJoerzKNbt1wjtx56DuPcd69yr9ZwWNpY+hGvRd0z8dx2BrZdiJYeurSQtFFFd554UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUlLXkn7Unxjh+B/wa13xEXAvzEbaxQ9WncEL+XX8KTdlcaV3ZHwj/AMFJ/wBo1vGnjCP4d6LdBtH0Z9988L8TXH9w47KP1+lUP2Df2OtK+NlpqPivxraTS+HYv9Gs7dWKfaJP4nz6Dp9a+W/BnhjVvi/8SdN0eJnudW1y9CPK2WO52yzk+3JNfun8MfAOn/C/wHovhjTIwlrp1skIIGN7AfMx9ycmuKmvaycnsejVl7GmqcdzxH/h3d8Ev+hbm/8AApqX/h3f8Es5/wCEcm/8Cmr6Worr5I9jh9pPufCf7SH/AATn8Hx/DLUNQ+HWnTWfiKwX7QsDTGQXKKPmTB746Vyv/BN79pcaW7/CfxTcNbziRm0l7g7dhH3oDnoc9BX3v498UweCPBet6/ckCDTrOW5bd0O1SQPxOBX4O6hr2q6/4yu/FNqzWV5PevepKjeWUctuGPpxXNUapNOJ1Uk60XGR/QBS18n/ALGP7ZFl8Z9Gh8MeJ7iOx8bWSBGDkKt6o4DL/teor6wrqi1JXRxyi4uzCiiiqJCiiigCtf6baarbmC8t4rmE9UlUMP1ryHxz+yl4P8Zs0sF7r3hy5bkyaNqs0IJ91yR+WK9nooHex8Q+LP8AgnTrupCQ6X8Y/EgBPyRX80jqB7kNk15w3/BKXxNe3Re++IdpOrHl2t5Hc/i1fpLRWbhFmiqzWx8P+CP+CVvgfSJopfEniHU9eCc+RCBboT74ySK+tPh78KvCnws0lNO8L6HaaRbqoUmCMB3/AN5up/GusopqEY7ImU5S3YUUUVZBynxT0Y6/8PtdslGXktnKj3AyP5V+dbKyvswVYcGv08ljWWNkYZVhgivz9+MvgaXwN491OzWNvs7uZoG/vI3P8+K/JuO8FOdOljIfZ0Z+weHuOhCrVwdR/Ero+jPhrcx/F34A3GkTMHvLeFrU55IZRlD/ACqz+y34se78M3nhm8OzUNGlMRjPXZnj8jkV4z+zJ48Pg7xodPvH2WOpgRHLcJJ/Cce/SvQviZp118GfinaeOdPjdtE1BvLv44/ugk8k/wA/rXqZXjvb4ahj1q4Lln6dzyM2y/2GLxGXvRTfPD16o+k64T44+IpPDHwx1u7hbbOYfKjOejNxmuy0vUrfV9Pt721kWW3nQOjqeCCK8e/a0kdPheQpwrXUYbnjGa+vzOu6WAq1odIv8j4zKqCrZhRoz6ySf3nxazszknknnJ701WJY04nnikwDiv5PlLmbbP7GpwSgolvSdZuvD2q21/YytBdQOHjkU4Of8K++fg98Srb4meEoL9CEvYsR3UOeUcf0PWvz8A5zXpvwC+I7+APHVqssjLpt+wt507Ak/K34Gv0DhHO5YDErD1H+7np6M/OOM8hjmOEeKpL95DX1XY+76Wmo4kQMpBVhkEd6dX9CrU/moKKKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFflt/wVC+Mb+I/iJp3gSzuCbDRY/PuY1PDXDdM/Rf51+nHiLWYPDug6hqly6xwWcDzuzHAAVSf6V+CHxK8XXXxH+Imu+IrhjJcanfPKuecBmwoH4YFcteVo27nZhY3nfsfan/BLP4O/2p4g1v4h30AMNiv2CxLDI804LsPoOPxr9LK8e/ZL+GUfwp+AvhXRvL8u6ktlu7nIwTLINxz9MgfhXsNa0o8sUjCrLnm2FFFFamR8q/8ABR34gt4P/Z/l0uCXy7nX7uOx4OCY85fH4Yr86f2ffh/bfE341+GfD9zbi5tJdQWJ4j90RKNzHHvX0b/wVS8cNefEHwj4XR/3Njbm8kUHo7tgf+Oisf8A4JueEH1n473usum6HTLaWYE+sgCKRXBP36qTPRp/u6LkVP2sv2StW/Z88WTePPBjTjw/JMrwSwH95psxPc/3fQ17v+yz+31Y+IEsvCvxFnWy1biG31h/9XckcfvOyHPfoa+09W0iz17Triw1C2ivLOdCksEyhlcHsQa/NP8Aa8/YavvAct74o8C213f+HJGMtzptsd0tqTySo6la2lFwd4mMZxqLlnufppb3EV3Ck0MiyxSAMrochh6g1JX4+/AX9tTxl+z/AAwWNy0+u+Glk2NpeoN+9j9436j6Hiv0m+CX7UPgP466XDNoerRQaiygy6XduEuIz6YP3vqK0jUjLQynSlDXoeuUUmaWtTEKKKKACiiigAooooAKKKKACvHf2jPhYfH3hsX+nrnWNODNGE6yL3X+or16eUQQSSMcKiliTXy38Kfj3J/wtDWbPVrnOlapct5Jc8QsDgY9iBXgZtXwnJHCYvapofQ5PQxjnLGYNa0rM+dfLa1umjVXhuITuD5IcOOa+tvhL8Q9K+NHgyXwn4hCPqKwBGWQ/wCuGOHHuK5r9oX4FO883izw7EZFkBe6tohnOR99a+cdJ1a88OapZ31nK1teW+1ldTggjsa/J6c8RwvjXTqrmpS+5o/YalPD8XYCNWg+WtDbun/kfXHwy1u/+E/iaTwR4km/0GZi+lXjcIVzwmfWut/aG8PSeJPhTrEUKmSWBRcKqjJbac4FcJ4O+JPh/wCO/h4aH4h22OsoAYp1O07x0ZD2Oe1emeEb29s4m8MeI2+0XSoUgvCPku4ug5/vY6iv1DCypY7CSo05c1OSaT7X6M/JMUq2Axka1WPLVg02ujt1Xr1Pz6YbRnn6elIDjiu9+NXw9l+Hvja8swp+xzsZ7dscFCen4dK4MAd6/m/MMHPAYidCpumf1JlePp5hhYYim7poXOKQghg4OCOQR2PY0YoJ4APTNefCTjJSR6c4qcXHufe/wA8ZHxp8NtOnkffdWy/ZpiTkll4yfqK9Hr5W/Y18QGK/1vRWY7ZFFyg9xwf6V9U1/VGRYt43LqVZ72s/kfyFxBglgMyrUI7XuvR6hRRRXvnzwUUUUAFFFFABRRRQAUUUUAFFFFAHzz+3n43k8E/s0eKJLeQR3WoKlhH6kSMA2PwzX5S/s5eBz8RPjh4P0MxmWKe/jeYAZ/dqdzE/gK+4/wDgrF4vaz8K+CvDiEr9ruZbt8HqqKFA/Nq8V/4Jh+Ff7a/aAn1R4/k0rTZZAwHAdyF/kTXBU9+qonpUlyUHPufrJDEsEKRoMKihQPYcU+iiu880KQ9DS1HcSCG3lkPRVLH8BQB+Ln7ePis+Kv2nfF7bw0VjKlkm05H7tcf1r6f/AOCTOh50bx1rTpl/Phs1fPbbuIr4K+LOsnxJ8T/FWqOSWudTnc+/zkf0r9OP+CXmgrp3wBvtQ/iv9VlJ/wCAAKK86m+aq2epW92gkfYtNdFkQqwDKwwQRwRTqK9E8s+Nv2ov+Ce+h/FI3XiDwU0egeJGy72nS1uW9x/Cx9RX5reNPh340+B3io2mtWF/4e1SBsxXC5Tfg/eRx1H0NfvlXMePvhn4Y+J+jSaX4n0a11ezYYC3EYZkPqrdQfpXLUoKT5lozqp15QXK9UfmB8Dv+Ckvjj4eG303xag8X6QpAM0rbbuNfZv4vxr74+D37Yvwx+M0MSaVr8NhqT4B07UmEM2fQZOG/A18p/HH/glzNG0+o/DXVBKhJb+ydSbkeySf0NfEPjz4U+M/hLq32fxHoWoaNcxN8srxkKT6q44P4GsuerSdpK6N+SlW+F2Z++6sGAIIIPII70tfit8IP24Pin8IWjhg1ltd0pAB9h1cmVQvordV/Cvtv4R/8FOPAPi5YLTxdaXHhPUGwrTMPNtifXcOQPqK6I1YyOeeHnDofZ1FYnhbxtoHjawjvdB1iz1W2cZElrMr/ng8Vt1snc5gooopgFFFFAHMfE3VP7G8A65eA4Mdq+D7kYr86Szb94JDE5JFfoD8c4Xm+FPiJY87vsxPHsRX5+pwo5r8V4+qTVejFbJNn7p4dU4OhiJPe6XyPqb9nj49RahbQ+F/Ek6+djZbXMp4cdAje9Z3x/8A2dmhebxH4Yt/MjYmS5soxnBP8SD+lfNUbmGQOhKuDkMpwRX1N+z/APtCrfrD4c8TzjzcBLa8k6OP7rk9/es8pzbDZ1h1lmZfF9mRpnWTYrIMU81yn4ftRPltHltJgys0UyN1BIZTXu/wv/aau9GW303xTEdUsY2Hl3fWaI9j7/zrsvj1+zqmrrN4g8MRKtxgyT2aDiT/AGl9/avleWJ4JHimjaORCVKuMEEeorxK0cy4UxXuN8j27M9/DzyrjHCfvIrnW/dM+3PiL4f0H4+eBGm0a8t7m+gHm20ykblb+6R1Ga+Jr6zn029ntLiMxzwuUkRuoI61f8PeK9W8JXq3ek381nMvP7tjtb2I6GmeIPEF34m1ebU74o1zN80jIoUMfXArlz3NsLnFOFZw5auz7NHXw9kuLyOrOgp89B6rumZwNI9CDmhhivi99D76T00PbP2R5mT4pvGOFewlz74Ir7Sr4u/ZHhMnxRkl7JYyZ/EivtGv6O4Mv/ZEL92fy9xzb+2p27IKKKK+5PgAooooAKKKKACiiigAooooAKKKKAPyz/4Kq659u+L/AId0vkCx0zf14/eNnp/wGu4/4JL6GpHj7VmBDoba1Un0IZj/ACFeQf8ABTa6879paWMMCY9KtV+h+Y1J+xb+2J4Y/Zr8M6/putaLqOo3Go3aTrJZldqqqkYOe9edzJV7s9Xlk8OlE/W+ivh8f8FW/AHfwtrv5x0o/wCCrXw//wChX138467Paw7nB7Gp2Pt+sTxvdmw8F6/cqdrQ2E8gPoRGxr47/wCHrXw+/wChY1zH1jrC8df8FQPBHiTwZruk2XhvWYrm+spraOSUptUuhUE+3NJ1YW3GqNS+x+beozm71G6mbJMszuT65Ymv2P8A+Ce+l/2Z+y74ZbAzdPLccf7Tf/Wr8Z8881+jP7N37f8A8NvhJ8FfC/hTV7XWG1LTrbypzbWwdC24ng5964qEoqTbZ6GJhJwSSP0Qor46H/BUb4TE8Wevf+AY/wAacP8AgqJ8Jj/y666P+3Qf413e0h3PO9jU7H2HRXx7/wAPQ/hJ/wA++u/+Af8A9elH/BUL4R/88Nd/8Av/AK9HtIdw9jU/lPsGszX/AAxpPiqwkstY0621K0kBVobmIOpH418p/wDD0H4Rf88dd/8AAL/69H/D0D4RD/llrn/gF/8AXo9pB9Q9jU7Fr4qf8E2vhh44inn8Pxz+ENRclg9kd8OfeM8AfSvjT46/8E9vHXwb8O6l4jivrLxBoVinmzzwkxyxpnGSh6/hX2Af+CoXwi/5467/AOAX/wBevP8A4/f8FCPhl8Tfg14s8L6THrA1LU7IwQedabU3Eg8nPHSsZqnJbnTTdeLS1sfnt4Q8feJPAOpR33h/Wr3SLuNtyvazFRn3HQ19Y/Cb/gp7478JrFbeMLC38XWYwDOpENwo+o4P418i+ENQs9J8T6ReajF9o0+2uopLiILu3oGBYY78V9jfEP4j/shfEVjO/hnX9Bu2H+v0i2MIye5UHBrkptraR11oxbScT6/+FH7enwo+KBgtW1n/AIR7VZcD7Fqo8vLegf7p/Svoe0vIL+3S4tp47iBxlZImDKw9QRX4L/E3S/AGn3ofwL4h1PVbQn/VarY+RIv/AAIHBrR+F37SPxE+D94s3hrxJeQQjGbO4czQMPQoxxXRHEWdpHNLCNq8D93aK/Pj4Of8FT7K5W2sfiLob20rEK2p6WN0f1aM8j8K+1vh58XvB/xV05bzwt4gstXiIyUglG9PqvUV1xmpbM4pU5Q3R0Ov6VHrmiX2ny/cuYWiP4jFfnF4m0S58Na9f6XcpsntZWjYHuM8Gv0s6183ftTfCJtSt/8AhLNKg33EIC3kSDl0HRvwr4LjDKZZhhFWpK8oa/I/QeCc5jlmO9jVdoVNPn0PlMKe9AJjcEHBzkGl5yc0jDPFfz1dwku6P6XsqsbPVM+nf2ff2hcNbeGfEs+c4jtb2Q9fRG/xrd/aC+AMXie3l8R6BEsepxqWmgjHE6+o/wBqvkRXKMCp2kHIPoa+tf2aPjafENuvhfXJ91/EuLaaQ8yqP4T6kV+u5Fm1LOaDyrMtX9l/11PxXiDJa+Q4j+18q0S+Jf10PkuSKSGQpICrKSGUjkEdaacCvo79qT4QppE3/CVaTDstpm23cUY4Vj0f6GvnMivzzOsrqZTinQnt080fpmR5vSznCRxFPfquzFBxSPkjPYUA8UvLHGCfYV4cU3JJH0E5KMeZ9D6W/Y18P77zW9ZK/KqrbK3v1P8ASvqevM/2efCJ8I/DLTY5E2XF2PtMgIwctyAfwr0yv6nyHCPBZdSpPe138z+Q+IMZ9fzOtWT0vZei0CiiivoD50KKKKACiiigAooooAKKKKACkPSlooA/IP8A4KWwun7Tt8xBAbTbVgc9RtIrL/ZW/Yuuv2lvDeraxb+JotFWwuRbGKSEuXyM5yK67/gqPpstr8f7G8KER3OlQhWx1Klgf517D/wSX1RZPDXj2wLfvEureUD2KsDXnWUqzTPV5nHDpxZgD/gkxqGefHtt+Fo1B/4JL6h/0Ptv/wCAbV+kFFdXsIdjj+sVe5+b/wDw6Xv+/j22/wDANqy/Ff8AwSw1Hw74a1TVU8bwXLWNrJceSLUjfsUtjPbOK/TSsrxXZnUPC2sWoGTPZzRgfVCP60vYwtsNYmrfc/ntK7GK4yRwfrX2d8DP+CdVz8Zvhho3i9PGEWmrqUZk+zG2LlMEjGfwr4+1m3Nlq+oW7DBiuJEI+jkGv2K/4J86kNR/Ze8MjvbvNAef7rf/AF646FOMpNM7sRUlGCaPm9v+CS1928fW/wCNmaT/AIdL6hj/AJH62/8AANq/SGiu32MOxwfWKvc/N3/h0tqOf+R+tv8AwDag/wDBJfUuP+K+tv8AwEav0ioo9hDsP6zV7n5uf8Ol9T/6H22/8BGoP/BJjVO3j20H/bo1fpHRR7Cn2F9Zq9z82j/wSX1X/ofbT8bRq474u/8ABNbU/hV8Ntf8WS+M7S+j0q3Nw1utsyl+QMZ7da/VavGv2xjj9mP4h/8AYMb/ANCWplRgk9Co4io5K7PxQ8LaG3iXxJpekrKImvrmO3ErDITewXJH4192p/wSX1YqM+PLP/wEevif4Un/AIub4UB5xqlt/wCjFr9/U+4v0rnoU4yTujqxVWcWrM/Nz/h0tqh6+O7P8LR6U/8ABJbUz/zP1qPpaNX6SUV1exh2OL6xU7n5uj/gktqOefH9t/4BtXL+Lv8Agnx8XPgrMmvfDvxAdZuIRvb+zpGt7hSOeFPD/Sv1Koo9jHoH1io92fmz8If+Cjviz4e6nH4b+L2h3FwIT5b6gsJiuo8cZdDw31FffXgT4jeFvi74aTU/DuqWus6bcJhvLYErnqrr1B9jWL8W/wBn7wN8a9Ma18UaHBdzAER3qLsniPqrjn86+BPiD+zR8Vf2LfEMnjP4Z6tdax4ajYPOsYy6pn7s0Q+8vuKl80F72qGuSpbl0Z7T+0L8F5PAOryaxp0RbQrp84UZ8hz2+npXjLHNfVH7O/7UHhL9q/wjcaDqkMVh4lWHbe6VKeH9XiJ6jv6ivDPi18Nrr4Z+K5rCRWezkJktpj0dP8R3r8R4t4fWGbx2GXuPddmfvPBnEjxUfqGLfvx2fdf5nEZx2q1pepXGi6lb39nKYbiFw8bqeVIOagI4pGA4596/NKVSVGopwdmj9VrUo1qcoTV0z798J6zY/GX4Wq0yrILu3MFwn92QDB/XmvhbxLocnhzxBqGmTEmW2maMn1wetfQ/7G3iOQya1oruSmBcop7Hof6V5p+0pYJYfFrVii484JL+YH+Ffq3EMo5pkuHzBr3loz8a4ZhPKc+xGWp+69UeXAc57V3nwX8FP458f6dZBC1vE4nuDjgIpzz9elcKV3ZAznpxX2n+zF8NG8G+Ev7Uvotup6kA7Bhykf8ACP618vwtlLzHHRcl7sNWfZ8YZyssy+UYP356L9WezwxLDEkaAKiDaAOwp9Jmlr+k0raH8tXvqFFFFMAooooAKKKKACiiigAooooAKKKKAPze/wCCtPh5xqngPW1Q+U0VxayP23ZVlH5Zrmf+CU3iT7F8VPE2jM21b7ThMqk4yyMB0+hNfSX/AAUv8F/8JL+zvLqaR+ZNot7FcjA5CsdjH8jXwF+xH43XwJ+0n4RvJX2Q3k5sZCTxiQbR+tefP3ayZ6UPfw7XY/bKikBBHFLXoHmhUc6CWCRD0ZSD+VSUnWgD8Avi1pLaF8TvFOnsCGttSnjI7ffJ/rX6i/8ABMbV01D9nM2oOZLTU51Yem7BFfAH7a/hxvDf7TXjiAxmKOe8+1RDGPlcZyK+wf8Agk1rQk8D+ONKZstFfxToueimPB/WvOo+7VaPVrvmoJn3vRRRXonlBRRRQAUUUUAFeM/tj/8AJsfxD/7Bjf8AoS17NXjP7Y//ACbH8Q/+wY3/AKEtTL4WVH4kfjL8Kf8AkpvhT/sKW/8A6MWv3+j+4v0FfgD8Kv8Akp/hQf8AUTtv/Ri1+/yfcX6VyYbZnfjN4jqKKK7TzgooooAKZLCk8TxyIskbgqyMMgj0Ip9FAH5w/tn/ALNF58CvEdr8ZPhiX0uK2uRLfWltkCByf9YP9huhFe4eFfHWmftk/s9LrdqsUHinSxi6gQ5aGYDJH+645FfSfjXwvZ+NfCWr6FfxLNaahbSW7q4yPmUjP4Hmvy3/AGHvG158FP2pr/wHduyaXqtxLpc8T8fvUJ8psfhXmYrDwrQlRqK8ZKx6eExFShUjXpu0oO500iNE7Iw2spwR7009j3rvfjh4YHhT4maxaxoEgkfz4h22tz/PNcETuWv5bx+FeDxdSg/stn9dZbi443B08RH7STPcf2RC/wDwsi525K/Ymyf+BCuf/aU1BL74u6uFOVhVIsj12g/1ruv2SdOXTIfEniW4AW3tofLDn2+Y/wAq8rstH1L4yfEu5SxQl7+5aVpGGRGmerH0xX6BUp1JZFhsFBXnUldLyPzKjUpR4ixWOqO0KUbN+Z0v7O/wqf4geKVvryI/2RYMHkYjiR+yf1NfbsskOn2jyOVighQsSeAqgf4Vi+BvBlh4D8OWuk2EYSOFfmbHLt3JrxD9u34ut8M/gneafYP/AMT3xG39l2caH58Pw7Aew4/Gv1PI8phk+EVJfE935n5NxBnNTO8a6z+FaRXl/wAE9M+CPjCb4geFr3xFIxa3vdRuPsnp9nRysZ/ECvQ64f4H+EP+EC+EXhHQDgvY6ZBE5HdtoJP1ya7ivo0fMBRRRTAKKKKACiiigAooooAKKKKACiiigDjvjD4Mi+IXww8TeHZVDLqFhLEMjPzbSV/UV+D0Ul54M8Uo+Gt77TLwHB4KvG/T9K/oRNfjT+338KG+GH7QOrXEUJi0vXR/aFuwHy5P3x9d2fzrkrx2l2O/CS95wfU/Wr4T+NIPiH8N/DviK3YMmoWUUzbezFRuH4HNdbXw7/wS7+Lq+Ifh3qfgW8n3XuiSfaLdWPP2dz0H0b+dfcVdEJc0UzkqR5JOIUUUVZmflJ/wVI8I/wBjfHHS9aCYj1fTlyw7tGdpH5Vo/wDBK3xamm/FzxDoUhOdT07fGM8bo2yf0r3D/gqb4C/tr4R6L4mhi3T6PfCORlHPlyjH5Aivh79jPxwngL9o/wAH6hNJ5VvLcGzlP+zINv8APFefL3K1z1Ie/h2ux+3dFIDkClr0DywooooAKKKKACvGv2xv+TY/iH/2DG/9CWvZa8b/AGxf+TZPiH/2DG/9CWplsyo/Ej8ZPhSf+Ln+FCf+gnbf+jFr9/U+4v0r8AfhT/yU7wn/ANhS2/8ARi1+/wAn3F+lcmG2Z34zeI6iiiu084KKKKACiiigBD0NfiN8Q9ebR/2wtU1OzkCtD4oDI6t0/eqD/M1+0ni3W4/DXhbV9WmIEdlaS3DEnA+VSf6V+EOiXU3jn4zaddqGkk1LXIpgO+GnDfyrjxD2SO7Cr4m+x+lX7XMKf8JxptwoGZrNWP8ASvC0VndVQFnYgADuTXuP7W86jx3p9spH7iyUVQ/Zv+GLeL/EX9t3sJbStLbzNpXIlkHRa/B81y+eZcQToUlu9fLuf0Hk+ZwyrhqGIrPZO3n2O31uxufAfwc0XwbpSM/iLxAweWJB8wVsFs+gxgV678FvhFafDDQEDKsur3Cg3Nx7/wB0ewrV8M+BxD4huvEuqAS6tcL5cSHlbWIdEX39TXZ1+y4PK6dGpGtJaxXLHyX+bPwzF5pVr05UovST5pebf6Ia7rGjOxCqoySewr8yvHvjOb9q/wDbp8OaFp8vn+GfDt6FTbyjLE26ST/gTADPpX1F+3Z+0FH8E/hHdWdjcBPEeuK1pZqv3o0Iw8n4A8e5rwD/AIJXfCuR5fEvxCvojl8afaO/JJ+9I38h+dexN3koo8mEeWDmz9EkUIoVQAoGAB6U6iitznCiiigAooooAKKKKACiiigAooooAKKKKACvk/8A4KK/BNvib8GW13T4PN1nw4xul2jLPBj94v8AX8K+sKgvbOHUbSe1uI1lgmQxyIwyGUjBBqZLmVioycWmj8PP2U/jJP8ABD4z6FrpkKadNKLS/QngwOcMfwOD+FfuFp9/BqljBeWsqzW06LJHIhyGUjIIr8Tv2vPgTcfAf4wanpscLDRL1jeadNj5fLYn5M+qnivuv/gnF+0WPiH4BPgfWLlTruhIBbbjzNa/w/Ur0/KuOhJxbgzuxEeeKqxPs6ikzRmu4884T46eAY/id8JPFPht4xI97YyLCCM4lAymPxAr8JUS88JeI1LgxX+nXYZl6EPG/P6iv6FTX43f8FAPhG3wv+Pup3cEe3TPEGdRtwBhQx4kUfQ/zrjxEdFJHoYSau4PqfrL8JvGlt8Q/ht4c8RWsgli1CyilLD+9tAb/wAeBrra+Kf+CX3xWj8S/Ce/8Gzy5vdAn3xKx5MEnIx7A8fjX2tXTCXNFM46keSTiFFFJVmYtFFFABXjX7Yxx+zJ8Q/+wY3/AKEtey141+2MM/syfEMf9Qxv/QlqJfCyofEj8ZPhV/yU7wp/2FLb/wBGLX7/ACfcX6V+APwrGfiZ4U/7Clt2/wCmi1+/0f3F+lcmG2Z3Yz4kOoopM13Hni0UUUAFFFJQB80/8FBvid/wrr9nfVYIZAl9rci6dCAcHDcuR9AP1r86P2GPBf8Awmv7S3hKF08y3sZH1CbIyAsa5GfxNer/APBT34sHxX8WbDwhZ3Pm6foNvumRTx9pfk/iFwK9J/4Jb/CiUeG/F3jSaHyZrwf2bYTuucKBl2H4nFefO86qt0PRhanRbfU73xZ4d1D45fHDUrewUizhkWGS56rHGvBP1POK+tvB/hKw8FaDbaVp0QighUDPdj3J9zVLwD8P9N+H+lG1slDzysZLi5YfPK55JJrqK4MuyuGEnPET1qTd2/0O/Ms2qY2nTw0dKdNWS/ViVn+IdfsfC2iX2r6ncJaWFnE0000hwqKoyTWhmvzf/wCCkP7U6ajNJ8LfDV3ugibOszxnh26rCCPTqa9uc1BXPDhBzlZHzJ8fvivrP7VPxz861jkkhublbDSrMHISPdhePU9T9a/X74FfC+1+Dvwr8P8AhW2AJsrdRNIP+Wkp5dvxOa+Av+CZf7Ph8ReKbj4kaxaZ0/TMw6d5i8STnhn99o/U1+nVZUY3997m9eST5I7IWiiiuk5AooooAKKKKACiiigAooooAKKKKACiiigAooooA8L/AGvv2d7X9oT4WXdhFEq+IdPDXOmT9D5gH3CfRun5V+PHhnxR4s+CHjuS80m6n0DxJpsj27kDDI3RlYHqPav37r4M/wCCg/7H7eLbaf4j+D7IHVbdM6pYwLzcIP8AlqAOrAdfUVy1oN+9Hc7MPV5XyS2Z8kj9vL43n/mdZuf+mCf4U4ft5/G8H/kc5v8Avwn+FcB8DdR8Eaf8RrGP4h6ZJf8AhqdvJuWjkMbW2eknHXB6iv1D0j9gb4D+INLtdR0/R5bqyuYxLDPFesVdSMgg1z01UnszqqypU3rE/P4ft7fG8dPGUn42yV5/8V/j/wCN/jZHYp4x1Yat9iLGBmhVGTPUZHav1N/4d3fBP/oAXX/gY1NP/BOv4Jn/AJgF3/4GNVyo1ZKzZmq9KLuon5OfDT4seLPhDq0+p+EtYn0W9mi8mSWHGWTOcHPXmvSj+3H8bf8AofL7/vlf8Ktftnfs2t+zv8SWttOilPhXUh52nTyHcR/ejJ7lT+lfXv7G/wAG/gf8e/g9YX914J06XX9O/wBD1JWLbmkHR+vRhz+dZwjO/Jc2qTpuKqNXufHA/bl+Nw/5nu+/75X/AApf+G5fjdn/AJHq9/74T/Cv07/4Ye+Cf/Qh6eP++v8AGj/hh74Jj/mQ9P8A/Hv8a29lU/mOf21H+Q/Mb/hub43f9Dze5/3E/wAKP+G5/jeD/wAjzeH/AIAn+Ffp1/wxB8E/+hC07/x7/GkP7D/wTP8AzIen/wDj3+NHsqn8w/b0f5D8xv8Ahuj43D/mebz8Y1/wrK8WftgfFrxx4cv9C1rxfc3ulX0ZiuLdkUCRfTpX6nj9iD4Jj/mQtOP13f415f8AtPfsj/CbwZ8A/Gut6L4NsrDVLKxaa3uYdwaNtw5GTSdKpZ+8NVqLfwn5S6XqNxpGoWt9ZyeTd20qyxSqOVZTkEfjXuP/AA3R8bgMf8Jxd4Hoif4V5J8PdNt9Z8feHbC8jEtrdX8EUsZ/iUuAR+INfspH+xD8ExGv/FA6bnHX5v8AGsKUJy2Z016kINKaufmKP26Pjcf+Z4vf+/af4Uf8NzfG4/8AM9Xo/wC2af4V+nR/Yg+CZ/5kLTvw3f40n/DD3wT/AOhD0/8A8e/xro9lU/mOT29H+Q/MU/tyfG49PHV7/wB+0/wpP+G5Pjd0Pju9/wC+V/wr9O/+GHvgn/0IWn/+Pf40f8MPfBP/AKETT/zb/Gl7Gr/MHt6P8h+Yh/bj+Nx/5ny9H/AU/wAKQftx/G/dkePL36bE/wAK/Tv/AIYd+Cf/AEIlh+bf418Rf8FCvBfwr+E8ui+FPBXhux0/X5M3N9NASWii/gQ5PVutRKFSCu5GlOpSqSUVE+PvEfiPUfGOvX2savdyX+p3spmuLmX70jnqTXqXgb9rz4qfDbwzZ+HvDviQ6dpNoCIoEt0OMnJyT1r3r9hT9inSvi9od94v8d2k76G5MGn2yOY2lYH5pCfTsK+sf+HdnwT/AOgBdf8AgY1TCjU+JMupXpL921ex+eJ/b1+N5P8AyOcg/wC2Cf4Un/Defxv/AOhzl/78J/hX6If8O7fgn/0L9z/4GNXC/Gb9kz9nb4I+A9Q8T67otwkVuhEMAvWEk8n8KKO5NW6dVa8xiqtF6KB8Szft3fG6aF4z41nAYFSRCgODXEfB74XeIf2hvilaaHamS4vNRmMt7fSAt5SZy8jn/PNcxbaNP468YjT/AA1pchlvrny7PT4cyMoZvlXPfA6mv2H/AGPf2X7H9nXwIoukSfxXqKLJqN0Odp7RqfQfqaiEZVpXextVnClH3Vqz134c+AdJ+GHgvSvDWi2621hYQiNVUY3H+Jj7k5P410tFFektDyNwooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABTZI1lRkdQysMFSMginUUAfm3+3P8AsMyadPffED4f2BltHJm1LSLdcmM9TJGB29RXBfsSftq3Pwev4fB3jCeSbwlPJthnc5bT3J/9A9R2r9X3RZFKsoZWGCD0Ir4N/bA/4J8Q+LJbvxf8NreK01Vsy3ejDCxznqWj9G9u9cs6bi+eB1wqKS5Jn3TpeqWmtafb31hcR3dncIJIp4mDK6noQRVuvyO/Zf8A2x/E/wCzTrh8IeM7a7ufDMc3lzWtwpFxYHOCUB7f7P5V+qHgTx/oHxK8OWuueHNSh1PTrhQySRNkj2YdQfY1tCakYzpuD8jh/wBpj4Ead+0B8MNQ8P3KpHqKKZtPuiOYZgOOfQ9DX5k/sr/FjV/2Tv2gptF8TJJZ6fcT/wBm6tBJkLGd2FlH04OfQ1+x9fGf7fH7IY+K+iSeNvC1oP8AhK9PiJuLeMYN7CBnp3cdvWs6sX8Ud0aUpq3JLZn2NaXcN/aw3NvIs0EyCSORDkMpGQR+FTV8Kf8ABPH9qU67pafC/wAWXDRa7pwK6dLcnDTRjrE2f4l7e1fddaxlzK5jKPK7BRRRVkBXjP7ZH/JsXxD/AOwY3/oS17NXjP7ZH/JsXxD/AOwY3/oS1MtmVH4kfjL8Kyf+Fn+FD/1FLb/0Ytfv9H9xfpX4A/Co/wDFzfCh/wConbf+jBX7/R/6tfpXJhtmd+M3iOooortPOCiimTTJbxPLI4jjQFmZjgADqTQByfxY+JWlfCPwDq/inWJRHaWMJcKTzI/8KD3JwK/Ib4Z+B/FH7an7Qt1d3xcxXt19q1K6Gdtrbg8KPTgYFer/ALX/AMcNY/aq+Ldh8NPAaS3+i2dz5KCAnbdz9Gdu2xecGvu39l/9nXSf2dvh7BpNsFuNZuQJtRvyPmlkx93/AHV6AVyv97K3RHXH9zG/Vnp3hXwxp/gzw5p2iaVbra6fYwrBDEgxhQMfnWrS15X8ev2jfCP7Pvhp9R1+9V711P2XTYWBnnbHZew9Sa6W1FanKk5M6X4pfFLw98H/AAfeeIvEl8llY26naGPzyv2RB3Y1+Pfx/wDjx4v/AGs/iVElva3MtmJPI0jRLcFioJ6kDq57mtHxt44+KP7c3xPjs7G0nuYTJi106DcLWzj/AL7noDjqTX6I/spfsZeHv2edOTUrwR6z4vnQedfyKCsHqkWeg9+prld6u2x2JRoLmerOe/Yq/YztPgbpUXibxJFHdeNLuPpjK2SEfcH+16mvrKiiumMVFWRySk5O7CiiiqJCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDwv9oj9kPwT+0HYSTX9qul+IlTEGr2qgSA9g4/jH1r4Ln8DfHL9gfxPJq2mCXU/DBkHmzW4Mlpcrn+NOqHHev1oqG7s4L+3kt7mGOeCQFXjkUMrD0INZuCbujaFVxVnqj54/Z2/be8D/AB1tYLKe4Tw54nIw+l3kgAdv+mbnhvp1r6MyHHqDXyv8ZP8Agnn8PviNcS6n4f8AN8F66W8xbjTh+6Z/Up2/DFef6Fqf7Sv7Lapa6rpS/FPwdAdiy2she6ij9RxuzjsQfrRdrcJKMtYE37X37Ft3daw3xR+FitYeKrN/tVzYWx2+ew58yP0b1HevUf2RP2sbH45aENC1z/iVePNNQRXljP8AK0+3gyID+o7V0Hww/bE+HfxKmWwk1B/DWuDiTStcT7NKG9AW4bn0rE+OX7I2j/EjVIfGngq/HhDx7at51vq1jxHO3pIBwc9M0rW1iJybVpH0bRXzz8Mf2hdZ8P6jB4O+MGl/8Iz4kTEcGrgE6fqGOAyydFY+hr6DilSaNXjdXRhlWU5BHsa0TuZ2sPrxn9sn/k2L4h/9gxv/AEJa9mrxn9sj/k2L4h/9gxv/AEJaUtmOPxI/GT4VHHxM8Kf9hO2/9GLX7/x/6tfpX4A/CwY+JvhP/sKW3/oxa/f2L/Vr9K5MNszvxu8R9FFUNc17TvDWmT6jqt7Bp9jApaSe4cIqj6mu084vMwRSWIAHJJr4T/a4/aZ1r4ka+fg38IUm1XWLxjBqV/ZHiNc4aMN0A/vN+Fd5488e+P8A9p5pfDPwvgn8O+DZGMWoeL75GiMydGW3U8n/AHu9enfBv4EeA/2Y/C8htZIIbp1332t6i6rLMe5LHoPYVD10Li1HU5j9kj9kfSP2dvDwvLwR6l4wvEBvL8rxGDz5cfoB3PevoO8vbfTraS4uZo7eCMbnllYKqj1JNfNvxB/bm8L6XeS6N4C0vUPiL4izsSDSIWa3Df7UoGMfTNeSav8AAr9oT9qq5R/iDrcPgHwo53Lo9i259vbKg8n/AHj+FSmoq0SrObvJm1+0d/wUZ0Xwk8/h34bRjxJ4gbMRvlUtBA3T5R/G304rwn4YfsW/FP8Aab8UN4v+J+oXmjafckSGa8GbmZTztSP+AfXH0r7f+Cv7HXw4+CMcc+m6QmpawAN2p6iBLLn1UdF/CvcAABgdBS5HLWRftIwVoL5nEfCf4M+E/gt4cTRvCulRWEAwZJcbpZm/vO3Umu4oorVK2xg3fVhRRRTEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFJjNLRQBx3jP4PeC/iFEU8QeGtO1NiMCWWBfMX6MORXD6d+zZH4MnMvgnxjr/huMD5bB7n7Xaf8AfEmSPwNe00UrAeUX3hnxzqNjJpviWx8MeNNNkGGSSN7ZiPcHeCfcYrP0Dw3rfgZ/J8O2WrWFoSM6fdyLd2aeojYsHX6dPavZ6KYHN6Z4qnlZIr/TZ7eU9XiRnj/PGa4f9qvTLzxL+zp460/S7Oe/vrjTmSG2gjLSSNuHAXqTXrlFJq407O5+Hnw2+AnxIsPiF4YurnwJ4ggtotSt5JJX0+QBFDjJPHSv25kvY7aEM4cjHRUJP6VZx/nNLWcKahsa1Krq2ucfqninVrmKSPSNNeKQZxLdRMc/RRjP4kVwV78PrrxVfLf67oV74mvY2Bit9auEhsYj6rEm4H6sCa9torUxPLpfDfxJ1ZFt49a0bwnpwG0Q6ZameZB/su2FH/fNYifso+F9X1H+0PGGpaz43u924DWLsmBT3xEuFA9sV7ZRSsBieGfBOgeDbJLTQ9GstJtl6R2kCxj9BW3RRTAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP//Z';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ne=v=>String(v).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const money=n=>'रु. '+ne(Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2}));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+
+let CONFIG={"churchName": "रिभाइभल हार्भेस्ट चर्च, सुतैया", "offeringTypes": ["साप्ताहिक भेटी", "दशांश", "धन्यवाद भेटी", "प्रथम फल", "भवन निर्माण भेटी", "मिसन भेटी", "विशेष भेटी", "सहयोग / दान", "अन्य आम्दानी"], "expenseTypes": ["मण्डली सञ्चालन", "भवन भाडा / मर्मत", "बिजुली, पानी, इन्टरनेट", "सेवक सहयोग", "मिसन / सुसमाचार", "कार्यक्रम", "गरिब तथा बिरामी सहयोग", "सामग्री खरिद", "यातायात", "अन्य खर्च"], "paymentMethods": ["नगद", "बैंक", "अनलाइन वालेट"], "committeeRoles": ["पास्टर", "एल्डर", "डिकन", "अध्यक्ष", "उपाध्यक्ष", "सचिव", "कोषाध्यक्ष", "युवा अगुवा", "महिला अगुवा", "आइतबारे स्कुल शिक्षक", "सदस्य"], "fellowshipTypes": ["घर संगति", "युवा संगति", "महिला संगति", "पुरुष संगति", "बाल संगति", "प्रार्थना सभा", "सामुदायिक सेवा"], "bsCalendar": {"2083": {"start": "2026-04-14", "months": [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30]}}};
+let VERSES=[{"ref": "यूहन्ना ३:१६", "text": "परमेश्वरले संसारलाई यति प्रेम गर्नुभयो कि आफ्ना एकमात्र पुत्र दिनुभयो, ताकि उहाँमाथि विश्वास गर्नेले अनन्त जीवन पाओस्।"}, {"ref": "भजनसंग्रह २३:१", "text": "परमप्रभु मेरो गोठालो हुनुहुन्छ, मलाई कुनै कुराको कमी हुँदैन।"}, {"ref": "फिलिप्पी ४:१३", "text": "मलाई बल दिनुहुने ख्रीष्टद्वारा म सबै कुरा गर्न सक्छु।"}, {"ref": "हितोपदेश ३:५", "text": "आफ्नै बुद्धिमा भर नपरी सारा हृदयले परमप्रभुमाथि भरोसा राख।"}, {"ref": "मत्ती ११:२८", "text": "हे थाकेका र बोझले दबिएका सबै, मकहाँ आओ; म तिमीहरूलाई विश्राम दिनेछु।"}, {"ref": "यर्मिया २९:११", "text": "तिमीहरूका लागि मेरा योजना भलाइका हुन्, आशा र भविष्य दिने योजना हुन्।"}, {"ref": "रोमी ८:२८", "text": "परमेश्वरलाई प्रेम गर्नेहरूका लागि सबै कुराले मिलेर भलाइ नै गर्छ।"}, {"ref": "२ कोरिन्थी ९:७", "text": "हरेकले मनमा ठानेअनुसार खुसीसाथ देओस्; खुसीले दिनेलाई परमेश्वर प्रेम गर्नुहुन्छ।"}, {"ref": "यहोशू १:९", "text": "बलियो र साहसी होऊ; तिमी जहाँ गए पनि परमप्रभु तिम्रो साथमा हुनुहुन्छ।"}, {"ref": "१ थिस्सलोनिकी ५:१६-१८", "text": "सधैं आनन्दित रहो, निरन्तर प्रार्थना गर, हर अवस्थामा धन्यवाद देओ।"}];
+
+/* वि.सं. मिति: config.json को bsCalendar मा भएका वर्ष मात्र */
+const BSM=['बैशाख','जेठ','असार','साउन','भदौ','असोज','कात्तिक','मंसिर','पुस','माघ','फागुन','चैत'];
+function bsDate(iso){
+  const t=Date.parse(iso+'T00:00:00Z');
+  for(const [year,y] of Object.entries(CONFIG.bsCalendar)){
+    let n=Math.round((t-Date.parse(y.start+'T00:00:00Z'))/864e5);
+    if(n<0)continue;
+    for(let m=0;m<12;m++){if(n<y.months[m])return ne(year)+' '+BSM[m]+' '+ne(n+1);n-=y.months[m];}
+  }
+  return null;
+}
+const showDate=iso=>iso?(bsDate(iso)||ne(iso)+' ई.सं.'):'';
+
+/* ---------- डाटाबेस ---------- */
+const COLS=['offerings','expenses','committee','certificates','events','notices','fellowship','verses'];
+const SHARED=['events','notices','fellowship'];
+const FIN=['offerings','expenses'];
+let db={users:[],summary:null};COLS.forEach(c=>db[c]=[]);
+let me=null,cloud=null,unsubs=[];
+const isAdmin=()=>me&&me.role==='admin';
+const isFin=()=>me&&(me.role==='admin'||me.role==='treasurer');
+const KEY='rhc-sutaiya-v1';
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d)db=Object.assign(db,d)}catch(e){}}
+function totals(){
+  const s=a=>a.reduce((t,x)=>t+Number(x.amount||0),0);
+  const income=s(db.offerings),expense=s(db.expenses);
+  return {income,expense,balance:income-expense};
+}
+async function save(col,obj){
+  if(!obj.id){obj.id=uid();obj.createdBy=me.id;obj.createdByName=me.name;obj.createdAt=Date.now()}
+  if(cloud){await cloud.fs.collection(col).doc(obj.id).set(obj);if(FIN.includes(col))await pushSummary()}
+  else{const i=db[col].findIndex(x=>x.id===obj.id);i<0?db[col].push(obj):db[col][i]=obj;persist()}
+}
+async function remove(col,id){
+  if(cloud){await cloud.fs.collection(col).doc(id).delete();if(FIN.includes(col))await pushSummary()}
+  else{db[col]=db[col].filter(x=>x.id!==id);persist()}
+}
+async function pushSummary(){
+  const s=a=>a.docs.reduce((t,d)=>t+Number(d.data().amount||0),0);
+  const [i,e]=await Promise.all(FIN.map(c=>cloud.fs.collection(c).get()));
+  await cloud.fs.collection('public').doc('summary').set({income:s(i),expense:s(e),balance:s(i)-s(e)});
+}
+
+/* ---------- साझा डाटाबेस (Firebase) ---------- */
+const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function initCloud(cfg){
+  const base='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+  for(const p of ['app','auth','firestore'])await script(base+p+'-compat.js');
+  firebase.initializeApp(cfg);
+  cloud={auth:firebase.auth(),fs:firebase.firestore()};
+  cloud.fs.enablePersistence().catch(()=>{});
+  cloud.auth.onAuthStateChanged(async u=>{
+    stopListen();me=null;
+    if(!u)return renderAuth();
+    const ref=cloud.fs.collection('users').doc(u.uid);
+    unsubs.push(ref.onSnapshot(async s=>{
+      if(!s.exists){if(s.metadata.fromCache)return;await ref.set({id:u.uid,name:u.displayName||pendingName||u.email,email:u.email,role:'member',status:'pending'});return}
+      const was=me&&me.status+me.role;me=s.data();
+      if(me.status!=='approved')return renderAuth('तपाईंको खाता Admin को स्वीकृति पर्खिरहेको छ।',true);
+      if(was!==me.status+me.role){listen();render()}
+    },fail));
+  });
+}
+function stopListen(){unsubs.forEach(f=>f());unsubs=[];db={users:[],summary:null};COLS.forEach(c=>db[c]=[])}
+let seen={};
+function listen(){
+  unsubs.splice(1).forEach(f=>f());
+  const watch=(q,apply)=>unsubs.push(q.onSnapshot(s=>{apply(s.docs.map(d=>d.data()));render()},fail));
+  COLS.forEach(c=>{
+    if(FIN.includes(c)&&!isFin())return;
+    if(c==='certificates'&&!isAdmin())return;
+    const ref=cloud.fs.collection(c);
+    if(SHARED.includes(c)&&!isAdmin()){
+      let a=[],b=[];const merge=()=>db[c]=[...new Map([...a,...b].map(x=>[x.id,x])).values()];
+      watch(ref.where('status','==','approved'),d=>{notify(c,d);a=d;merge()});
+      watch(ref.where('createdBy','==',me.id),d=>{b=d;merge()});
+    }else watch(ref,d=>{if(SHARED.includes(c))notify(c,d.filter(x=>x.status==='approved'));db[c]=d});
+  });
+  if(isAdmin())watch(cloud.fs.collection('users'),d=>db.users=d);
+  unsubs.push(cloud.fs.collection('public').doc('summary').onSnapshot(s=>{db.summary=s.data()||null;render()},fail));
+}
+function notify(c,list){
+  if(seen[c]&&'Notification'in window&&Notification.permission==='granted')
+    list.filter(x=>!seen[c].has(x.id)).forEach(x=>{try{new Notification(CONFIG.churchName,{body:x.title,icon:LOGO})}catch(e){}});
+  seen[c]=new Set(list.map(x=>x.id));
+}
+function fail(e){console.error(e);toast('त्रुटि: '+(e.code||e.message))}
+
+/* ---------- लगइन ---------- */
+async function hash(pw,salt){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:100000},k,256);
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+let pendingName='',authMode='login';
+function renderAuth(msg,waiting){
+  $('#app').classList.add('hide');const a=$('#auth');a.classList.remove('hide');closeModal();
+  const first=!cloud&&!db.users.length;
+  const reg=first||authMode==='register';
+  a.innerHTML=`<img src="${LOGO}" alt="लोगो"><h2>${esc(CONFIG.churchName)}</h2>
+  <div class="muted">${cloud?'साझा डाटाबेस':'यो उपकरणमा मात्र डाटा रहन्छ'}</div>
+  <div class="card">${waiting?`<p>${esc(msg)}</p><div class="actions"><button class="b alt" id="out">लगआउट</button></div>`:`
+  <h3>${first?'पहिलो Admin खाता बनाउनुहोस्':reg?'नयाँ खाता':'लगइन'}</h3><form id="af">
+  ${reg?'<label>पूरा नाम</label><input name="name" required>':''}
+  <label>${cloud?'इमेल':'प्रयोगकर्ता ID'}</label><input name="id" ${cloud?'type="email"':''} required autocomplete="username">
+  <label>पासवर्ड (कम्तीमा ८ अक्षर)</label><input name="pw" type="password" minlength="8" required autocomplete="${reg?'new-password':'current-password'}">
+  <div class="actions"><button class="b">${reg?'खाता बनाउनुहोस्':'लगइन'}</button>
+  ${first?'':`<button type="button" class="b alt" id="sw">${reg?'लगइनमा फर्कनुहोस्':'नयाँ खाता'}</button>`}</div></form>`}</div>`;
+  if(waiting){$('#out').onclick=()=>cloud.auth.signOut();return}
+  if($('#sw'))$('#sw').onclick=()=>{authMode=reg?'login':'register';renderAuth()};
+  $('#af').onsubmit=async e=>{
+    e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const id=f.id.trim().toLowerCase();
+    try{
+      if(cloud){
+        if(reg){pendingName=f.name.trim();const c=await cloud.auth.createUserWithEmailAndPassword(id,f.pw);await c.user.updateProfile({displayName:pendingName})}
+        else await cloud.auth.signInWithEmailAndPassword(id,f.pw);
+        return;
+      }
+      if(reg){
+        if(db.users.some(u=>u.login===id))return toast('यो ID पहिले नै छ');
+        const salt=uid();const u={id:uid(),login:id,name:f.name.trim(),salt,pw:await hash(f.pw,salt),role:first?'admin':'member',status:first?'approved':'pending'};
+        db.users.push(u);persist();authMode='login';
+        if(first)return enter(u);
+        renderAuth();return toast('खाता बन्यो। Admin को स्वीकृति पर्खनुहोस्।');
+      }
+      const u=db.users.find(u=>u.login===id);
+      if(!u||u.pw!==await hash(f.pw,u.salt))return toast('ID वा पासवर्ड मिलेन');
+      if(u.status!=='approved')return toast('खाता अझै स्वीकृत भएको छैन');
+      enter(u);
+    }catch(err){fail(err)}
+  };
+}
+function enter(u){me=u;sessionStorage.setItem(KEY,u.id);render()}
+function logout(){if(cloud)return cloud.auth.signOut();me=null;sessionStorage.removeItem(KEY);page='home';renderAuth()}
+
+/* ---------- सहायक ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
+function closeModal(){$('#modal').classList.remove('open')}
+/* fields: [key,label,type,options,required] */
+function form(title,fields,val,onSave){
+  const m=$('#modal');
+  m.innerHTML=`<form><h2>${title}</h2>${fields.map(([k,l,t='text',o,r])=>{
+    const v=val[k]??(t==='date'?today():'');
+    const req=r===false?'':'required';
+    if(t==='select')return `<label>${l}</label><select name="${k}">${o.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];return `<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`}).join('')}</select>`;
+    if(t==='area')return `<label>${l}</label><textarea name="${k}" ${req}>${esc(v)}</textarea>`;
+    return `<label>${l}</label><input name="${k}" type="${t}" value="${esc(v)}" ${t==='number'?'min="0" step="0.01" inputmode="decimal"':''} ${req}>`;
+  }).join('')}<div class="actions"><button class="b">सुरक्षित गर्नुहोस्</button><button type="button" class="b alt" data-a="close">रद्द</button></div></form>`;
+  m.classList.add('open');
+  m.querySelector('form').onsubmit=async e=>{
+    e.preventDefault();const btn=e.target.querySelector('.b');btn.disabled=true;
+    try{await onSave(Object.assign({},val,Object.fromEntries(new FormData(e.target))));closeModal();render();toast('सुरक्षित भयो')}
+    catch(err){btn.disabled=false;fail(err)}
+  };
+}
+async function download(blob,name){
+  const f=new File([blob],name,{type:blob.type});
+  if(/iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+/* ---------- PDF: canvas बाट (नेपाली अक्षर सही देखिन्छ) ---------- */
+const FONT='"Noto Sans Devanagari","Mukta","Kohinoor Devanagari",sans-serif';
+function pdfBlob(canvases,w,h){
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+  const obj=(n,body,stream)=>{off[n]=len;put(n+' 0 obj\n'+body);if(stream){put('\nstream\n');put(stream);put('\nendstream')}put('\nendobj\n')};
+  put('%PDF-1.4\n');
+  const ids=canvases.map((_,i)=>3+i*3);
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,`<</Type/Pages/Count ${ids.length}/Kids[${ids.map(i=>i+' 0 R').join(' ')}]>>`);
+  canvases.forEach((c,i)=>{
+    const n=ids[i],bin=atob(c.toDataURL('image/jpeg',.92).split(',')[1]);
+    const img=Uint8Array.from(bin,x=>x.charCodeAt(0));
+    const draw=enc.encode(`q ${w} 0 0 ${h} 0 0 cm /I Do Q`);
+    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);
+    obj(n+1,`<</Length ${draw.length}>>`,draw);
+    obj(n+2,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>`,img);
+  });
+  const x=len,total=3+canvases.length*3;
+  put(`xref\n0 ${total}\n0000000000 65535 f \n`);
+  for(let n=1;n<total;n++)put(String(off[n]).padStart(10,'0')+' 00000 n \n');
+  put(`trailer\n<</Size ${total}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+const loadImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.src=src});
+function wrap(g,text,max){
+  const out=[];let line='';
+  for(const word of String(text).split(/\s+/)){
+    let w=word;
+    if(line&&g.measureText(line+' '+w).width<=max){line+=' '+w;continue}
+    if(line){out.push(line);line=''}
+    while(g.measureText(w).width>max){let n=w.length-1;while(n>1&&g.measureText(w.slice(0,n)).width>max)n--;out.push(w.slice(0,n));w=w.slice(n)}
+    line=w;
+  }
+  out.push(line);return out;
+}
+async function reportPdf(title,period,rows,sum){
+  await document.fonts.ready;
+  const logo=await loadImg(LOGO),W=1240,H=1754,pages=[];let c,g,y;
+  const cols=[[70,190,'मिति'],[270,110,'प्रकार'],[390,240,'शीर्षक'],[640,320,'नाम / प्रयोजन'],[970,200,'रकम']];
+  const font=(s,b)=>g.font=(b?'bold ':'')+s+'px '+FONT;
+  const line=()=>{g.strokeStyle='#ddcfc4';g.beginPath();g.moveTo(70,y);g.lineTo(W-70,y);g.stroke()};
+  const head=()=>{font(23,1);g.fillStyle='#43291b';g.fillRect(70,y,W-140,48);g.fillStyle='#fff';cols.forEach(([x,,t])=>g.fillText(t,x+8,y+32));y+=48};
+  const page=()=>{c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);pages.push(c);
+    g.drawImage(logo,70,50,120,120);g.fillStyle='#43291b';font(36,1);g.fillText(CONFIG.churchName,215,95);font(25);g.fillText(title+' — '+period,215,140);y=200;head()};
+  page();
+  for(const r of rows){
+    font(21);
+    const cells=[showDate(r.date),r.kind,r.type,[r.person,r.purpose].filter(Boolean).join(' — '),money(r.amount)].map((t,i)=>wrap(g,t,cols[i][1]-16));
+    const h=Math.max(...cells.map(x=>x.length))*30+18;
+    if(y+h>H-90){page();font(21)}
+    g.fillStyle='#2b1d15';cells.forEach((ls,i)=>ls.forEach((t,j)=>g.fillText(t,cols[i][0]+8,y+32+j*30)));y+=h;line();
+  }
+  if(y+260>H-60)page();
+  y+=50;font(28,1);
+  [['जम्मा आम्दानी',sum.income,'#1e7d46'],['जम्मा खर्च',sum.expense,'#b3362b'],['बाँकी रकम',sum.balance,'#43291b']].forEach(([t,v,col])=>{g.fillStyle=col;g.fillText(t+' : '+money(v),70,y);y+=48});
+  font(22);g.fillStyle='#2b1d15';y+=70;g.fillText('कोषाध्यक्ष: ______________',70,y);g.fillText('पास्टर / अध्यक्ष: ______________',700,y);
+  return pdfBlob(pages,595,842);
+}
+const CERT={baptism:['बप्तिस्मा प्रमाणपत्र','ले प्रभु येशू ख्रीष्टमा विश्वास गरी पानीको बप्तिस्मा लिनुभएको प्रमाणित गरिन्छ।'],
+  accept:['येशू ग्रहण प्रमाणपत्र','ले प्रभु येशू ख्रीष्टलाई आफ्नो व्यक्तिगत मुक्तिदाताको रूपमा ग्रहण गर्नुभएको प्रमाणित गरिन्छ।'],
+  marriage:['विवाह प्रमाणपत्र','को पवित्र विवाह मण्डली र साक्षीहरूको उपस्थितिमा सम्पन्न भएको प्रमाणित गरिन्छ।']};
+async function certCanvas(r){
+  await document.fonts.ready;
+  const c=document.createElement('canvas');c.width=1754;c.height=1240;const g=c.getContext('2d'),m=877;
+  g.fillStyle='#ffffff';g.fillRect(0,0,1754,1240);
+  g.strokeStyle='#43291b';g.lineWidth=14;g.strokeRect(35,35,1684,1170);g.strokeStyle='#f26a0a';g.lineWidth=4;g.strokeRect(62,62,1630,1116);
+  g.drawImage(await loadImg(LOGO),m-105,85,210,210);g.textAlign='center';
+  const text=(t,y,s,col='#2b1d15',b)=>{g.fillStyle=col;g.font=(b?'bold ':'')+s+'px '+FONT;const ls=wrap(g,t,1450);ls.forEach((l,i)=>g.fillText(l,m,y+i*s*1.5));return y+ls.length*s*1.5};
+  text(CONFIG.churchName,355,46,'#43291b',1);text(CERT[r.kind][0],455,68,'#f26a0a',1);
+  const name=r.kind==='marriage'?r.name+'  र  '+r.spouse:r.name;
+  let y=text('यो प्रमाणित गरिन्छ कि',545,32);y=text(name,y+30,52,'#43291b',1);
+  y=text(name+' '+CERT[r.kind][1],y+20,32);
+  const info=['उमेर: '+ne(r.age)+(r.spouseAge?' / '+ne(r.spouseAge):''),'ठेगाना: '+r.address];
+  if(r.years)info.push('विश्वासमा वर्ष: '+ne(r.years));
+  y=text(info.join('   |   '),y+25,28);text('मिति: '+showDate(r.date)+(r.contact?'   |   सम्पर्क: '+r.contact:''),y+12,28);
+  g.font='26px '+FONT;g.fillStyle='#2b1d15';
+  [[370,r.pastor||'पास्टर'],[1384,'मण्डली सचिव']].forEach(([x,t])=>{g.fillText('__________________',x,1080);g.fillText(t,x,1125)});
+  return c;
+}
+
+/* ---------- Excel (.xlsx) ---------- */
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc32=b=>{let c=0xFFFFFFFF;for(const x of b)c=CRC[(c^x)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files,type){
+  const enc=new TextEncoder(),out=[],dir=[];let off=0,dlen=0;
+  const rec=a=>{const n=a.reduce((t,[s])=>t+s,0),v=new DataView(new ArrayBuffer(n));let p=0;for(const [s,x] of a){s===2?v.setUint16(p,x,true):v.setUint32(p,x,true);p+=s}return new Uint8Array(v.buffer)};
+  for(const [name,str] of files){
+    const n=enc.encode(name),d=enc.encode(str),crc=crc32(d);
+    const common=[[2,20],[2,0x800],[2,0],[2,0],[2,33],[4,crc],[4,d.length],[4,d.length],[2,n.length],[2,0]];
+    const l=rec([[4,0x04034b50],...common]);
+    const c=rec([[4,0x02014b50],[2,20],...common,[2,0],[2,0],[2,0],[4,0],[4,off]]);
+    out.push(l,n,d);off+=l.length+n.length+d.length;dir.push(c,n);dlen+=c.length+n.length;
+  }
+  const end=rec([[4,0x06054b50],[2,0],[2,0],[2,files.length],[2,files.length],[4,dlen],[4,off],[2,0]]);
+  return new Blob([...out,...dir,end],{type});
+}
+function xlsxBlob(rows){
+  const x=s=>String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const sheet=rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>{const ref=String.fromCharCode(65+j)+(i+1);return typeof v==='number'?`<c r="${ref}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${x(v??'')}</t></is></c>`}).join('')}</row>`).join('');
+  const h='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R='http://schemas.openxmlformats.org/',M='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  return zip([
+    ['[Content_Types].xml',`${h}<Types xmlns="${R}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${M}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${M}worksheet+xml"/></Types>`],
+    ['_rels/.rels',`${h}<Relationships xmlns="${R}package/2006/relationships"><Relationship Id="rId1" Type="${R}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`${h}<workbook xmlns="${R}spreadsheetml/2006/main" xmlns:r="${R}officeDocument/2006/relationships"><sheets><sheet name="Report" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`${h}<Relationships xmlns="${R}package/2006/relationships"><Relationship Id="rId1" Type="${R}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`],
+    ['xl/worksheets/sheet1.xml',`${h}<worksheet xmlns="${R}spreadsheetml/2006/main"><cols><col min="1" max="6" width="22" customWidth="1"/></cols><sheetData>${sheet}</sheetData></worksheet>`]
+  ],M+'sheet');
+}
+/* ---------- आइकन ---------- */
+const P={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',money:'M3 6h18v12H3zM12 9a3 3 0 100 6 3 3 0 000-6zM6 9v.01M18 15v.01',
+ report:'M6 3h9l4 4v14H6zM9 17v-4M12 17v-7M15 17v-2',event:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',more:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+ people:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6',cert:'M12 15a6 6 0 100-12 6 6 0 000 12zM8 14l-2 8 6-3 6 3-2-8',
+ heart:'M12 20S3 15 3 8.5A4.5 4.5 0 0112 6a4.5 4.5 0 019 2.500C21 15 12 20 12 20z',book:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',
+ user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-7 8-7s8 3 8 7',save:'M12 3v12M7 10l5 5 5-5M4 20h16',bell:'M6 17V10a6 6 0 0112 0v7l2 2H4zM10 22h4',exit:'M10 4H4v16h6M14 8l4 4-4 4M18 12H9'};
+const icon=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+let page='home',finTab='offerings',filter={from:'',to:''};
+const empty='<div class="card muted">अहिलेसम्म कुनै विवरण छैन।</div>';
+const byDate=a=>[...a].sort((x,y)=>String(y.date).localeCompare(String(x.date))||(y.createdAt||0)-(x.createdAt||0));
+const btn=(a,label,data='',cls='')=>`<button class="b ${cls}" data-a="${a}" ${data}>${label}</button>`;
+const editBtns=(c,x)=>btn('edit','सम्पादन',`data-c="${c}" data-id="${esc(x.id)}"`,'alt sm')+btn('del','हटाउनुहोस्',`data-c="${c}" data-id="${esc(x.id)}"`,'del sm');
+const approved=c=>db[c].filter(x=>x.status==='approved');
+const pendingCount=()=>SHARED.reduce((n,c)=>n+db[c].filter(x=>x.status==='pending').length,0)+db.users.filter(u=>u.status==='pending').length;
+const allVerses=()=>[...db.verses,...VERSES];
+
+const SCHEMA={
+ offerings:()=>['भेटी / आम्दानी',[['date','मिति (ई.सं.)','date'],['type','भेटीको प्रकार','select',CONFIG.offeringTypes],['amount','रकम (रु.)','number'],['person','दिने व्यक्ति','text',0,false],['purpose','प्रयोजन / कैफियत','text',0,false],['method','माध्यम','select',CONFIG.paymentMethods]]],
+ expenses:()=>['खर्च',[['date','मिति (ई.सं.)','date'],['type','खर्च शीर्षक','select',CONFIG.expenseTypes],['amount','रकम (रु.)','number'],['person','पाउने व्यक्ति / पसल','text',0,false],['purpose','प्रयोजन','text'],['method','माध्यम','select',CONFIG.paymentMethods]]],
+ committee:()=>['मण्डली समिति',[['name','नाम'],['role','पद / भूमिका','select',CONFIG.committeeRoles],['address','ठेगाना'],['phone','फोन','tel']]],
+ events:()=>['कार्यक्रम',[['title','कार्यक्रमको नाम'],['date','मिति (ई.सं.)','date'],['time','समय','time',0,false],['place','स्थान'],['details','विवरण','area',0,false]]],
+ notices:()=>['सूचना',[['title','सूचनाको शीर्षक'],['date','मिति (ई.सं.)','date'],['details','विवरण','area']]],
+ fellowship:()=>['संगति',[['title','संगतिको नाम'],['kind','प्रकार','select',CONFIG.fellowshipTypes],['date','मिति (ई.सं.)','date'],['place','स्थान'],['leader','अगुवा','text',0,false],['phone','सम्पर्क','tel',0,false],['details','विवरण','area',0,false]]],
+ verses:()=>['बाइबल पद',[['text','पद','area'],['ref','सन्दर्भ (पुस्तक अध्याय:पद)']]],
+};
+function edit(c,id){
+  const [t,fields]=SCHEMA[c]();const old=db[c].find(x=>x.id===id)||{};
+  form(t,fields,old,async v=>{
+    if(v.amount!==undefined){v.amount=Number(v.amount);if(!(v.amount>0))throw new Error('रकम शून्यभन्दा बढी हुनुपर्छ')}
+    if(SHARED.includes(c))v.status=isAdmin()?'approved':'pending';
+    await save(c,v);
+  });
+}
+function certForm(kind,id){
+  const old=db.certificates.find(x=>x.id===id)||{kind};kind=old.kind;const m=kind==='marriage';
+  const f=[['name',m?'दुलहाको नाम':'नाम'],['age',m?'दुलहाको उमेर':'उमेर','number']];
+  if(m)f.push(['spouse','दुलहीको नाम'],['spouseAge','दुलहीको उमेर','number']);
+  f.push(['address','ठेगाना'],['years','विश्वासमा आएको वर्ष (संख्या)','number',0,false],['contact','सम्पर्क नम्बर','tel',0,false],['date',(m?'विवाह':kind==='baptism'?'बप्तिस्मा':'ग्रहण')+' मिति (ई.सं.)','date'],['pastor','पास्टरको नाम','text',0,false]);
+  form(CERT[kind][0],f,old,v=>save('certificates',v));
+}
+
+function sharedList(c){
+  const list=byDate(db[c].filter(x=>x.status==='approved'||isAdmin()||x.createdBy===me.id));
+  return list.map(x=>`<div class="card"><b>${esc(x.title)}</b> ${x.status==='pending'?'<span class="tag pending">स्वीकृति बाँकी</span>':''} ${x.kind?`<span class="tag">${esc(x.kind)}</span>`:''}
+  <div class="muted">${showDate(x.date)} ${esc(ne(x.time||''))} ${x.place?'• '+esc(x.place):''}${x.leader?' • अगुवा: '+esc(x.leader):''} ${x.phone?`• <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>`:''}</div>
+  <div>${esc(x.details||'')}</div><div class="muted">पठाउने: ${esc(x.createdByName||'')}</div>
+  <div class="actions">${isAdmin()&&x.status==='pending'?btn('approve','स्वीकृत गर्नुहोस्',`data-c="${c}" data-id="${esc(x.id)}"`,'sm'):''}${isAdmin()?editBtns(c,x):''}</div></div>`).join('')||empty;
+}
+function range(){
+  const inR=x=>(!filter.from||x.date>=filter.from)&&(!filter.to||x.date<=filter.to);
+  const o=db.offerings.filter(inR),e=db.expenses.filter(inR);
+  const rows=[...o.map(x=>({...x,kind:'आम्दानी'})),...e.map(x=>({...x,kind:'खर्च'}))].sort((a,b)=>a.date.localeCompare(b.date));
+  const s=a=>a.reduce((t,x)=>t+x.amount,0);
+  return {o,e,rows,sum:{income:s(o),expense:s(e),balance:s(o)-s(e)},period:(filter.from||'सुरु')+' देखि '+(filter.to||today())};
+}
+const stats=t=>`<div class="grid"><div class="card stat"><span>जम्मा भेटी / आम्दानी</span><b class="in">${money(t.income)}</b></div><div class="card stat"><span>जम्मा खर्च</span><b class="out">${money(t.expense)}</b></div><div class="card stat"><span>जम्मा बचत (बाँकी)</span><b class="${t.balance<0?'out':''}">${money(t.balance)}</b></div></div>`;
+
+const PAGES={
+ home(){
+  const t=cloud&&!isFin()?(db.summary||{income:0,expense:0,balance:0}):totals();
+  const v=allVerses()[Math.floor(Date.parse(today())/864e5)%allVerses().length];
+  const notes=byDate(approved('notices')).slice(0,3);
+  const ev=byDate(approved('events')).reverse().filter(x=>x.date>=today()).slice(0,3);
+  const w=['आइतबार','सोमबार','मंगलबार','बुधबार','बिहीबार','शुक्रबार','शनिबार'][new Date().getDay()];
+  return `<div class="card"><b>जय मसीह, ${esc(me.name)}</b><div>${w}, ${showDate(today())}</div><div class="muted">${ne(today())} ई.सं.</div></div>
+  <div class="card verse"><small>आजको बाइबल पद</small><p>${esc(v.text)}</p><small>— ${esc(v.ref)}</small></div>${stats(t)}
+  ${isAdmin()&&pendingCount()?`<div class="card row"><div>${ne(pendingCount())} वटा स्वीकृति बाँकी</div>${btn('go','हेर्नुहोस्','data-p="approvals"','sm')}</div>`:''}
+  <h3>सूचना</h3>${notes.map(x=>`<div class="card"><b>${esc(x.title)}</b><div class="muted">${showDate(x.date)}</div>${esc(x.details)}</div>`).join('')||empty}
+  <div class="actions">${btn('go','सबै सूचना','data-p="notices"','alt')}</div>
+  <h3>आगामी कार्यक्रम</h3>${ev.map(x=>`<div class="card"><b>${esc(x.title)}</b><div class="muted">${showDate(x.date)} • ${esc(x.place)}</div></div>`).join('')||empty}`;
+ },
+ finance(){
+  if(!isFin())return '<div class="card">आम्दानी र खर्चको विस्तृत विवरण Admin र कोषाध्यक्षले मात्र हेर्न सक्छन्।</div>';
+  const list=byDate(db[finTab]),inc=finTab==='offerings';
+  return `<h2>मण्डली आर्थिक व्यवस्थापन</h2>${stats(totals())}<div class="actions">${btn('tab','भेटी / आम्दानी','data-t="offerings"',inc?'':'alt')}${btn('tab','खर्च','data-t="expenses"',inc?'alt':'')}</div>
+  <div class="actions">${btn('add',inc?'+ भेटी थप्नुहोस्':'+ खर्च थप्नुहोस्',`data-c="${finTab}"`)}</div><br>
+  ${list.map(x=>`<div class="card"><div class="row"><div><b>${esc(x.type)}</b><div class="muted">${showDate(x.date)} • ${esc(x.method)}</div><div>${esc([x.person,x.purpose].filter(Boolean).join(' — '))}</div></div><b class="${inc?'in':'out'}">${money(x.amount)}</b></div><div class="actions">${editBtns(finTab,x)}</div></div>`).join('')||empty}`;
+ },
+ reports(){
+  if(!isFin())return '<div class="card">आर्थिक रिपोर्ट Admin र कोषाध्यक्षका लागि मात्र हो।</div>';
+  const r=range();
+  const group=a=>{const m={};a.forEach(x=>m[x.type]=(m[x.type]||0)+x.amount);return Object.entries(m).map(([k,v])=>`<div class="row"><div>${esc(k)}</div><b>${money(v)}</b></div>`).join('')||'<span class="muted">विवरण छैन</span>'};
+  return `<h2>आर्थिक रिपोर्ट</h2><div class="card"><label>देखि (ई.सं.)</label><input type="date" id="from" value="${filter.from}"><label>सम्म (ई.सं.)</label><input type="date" id="to" value="${filter.to}">
+  <div class="actions">${btn('pdf','PDF डाउनलोड')}${btn('xlsx','Excel डाउनलोड')}</div></div>${stats(r.sum)}
+  <h3>आम्दानी (प्रकार अनुसार)</h3><div class="card">${group(r.o)}</div><h3>खर्च (शीर्षक अनुसार)</h3><div class="card">${group(r.e)}</div>`;
+ },
+ events:()=>`<h2>कार्यक्रम</h2><div class="actions">${btn('add','+ कार्यक्रम राख्नुहोस्','data-c="events"')}</div><br>${sharedList('events')}`,
+ notices:()=>`<h2>सूचना</h2><div class="actions">${btn('add','+ सूचना पठाउनुहोस्','data-c="notices"')}</div><br>${sharedList('notices')}`,
+ fellowship:()=>`<h2>मण्डली र सामुदायिक संगति</h2><div class="actions">${btn('add','+ संगति थप्नुहोस्','data-c="fellowship"')}</div><br>${sharedList('fellowship')}`,
+ committee:()=>`<h2>मण्डली समिति</h2>${isAdmin()?`<div class="actions">${btn('add','+ सदस्य थप्नुहोस्','data-c="committee"')}</div><br>`:''}${db.committee.map(x=>`<div class="card"><b>${esc(x.name)}</b> <span class="tag">${esc(x.role)}</span><div class="muted">${esc(x.address)}</div><a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>${isAdmin()?`<div class="actions">${editBtns('committee',x)}</div>`:''}</div>`).join('')||empty}`,
+ certificates(){
+  if(!isAdmin())return '<div class="card">प्रमाणपत्र Admin ले मात्र व्यवस्थापन गर्न सक्छन्।</div>';
+  return `<h2>प्रमाणपत्र रेकर्ड</h2><div class="actions">${Object.entries(CERT).map(([k,v])=>btn('newcert','+ '+v[0].replace(' प्रमाणपत्र',''),`data-k="${k}"`)).join('')}</div><br>
+  ${byDate(db.certificates).map(x=>`<div class="card"><b>${esc(x.name)}${x.spouse?' र '+esc(x.spouse):''}</b> <span class="tag">${CERT[x.kind]?.[0]||''}</span><div class="muted">${showDate(x.date)} • उमेर ${esc(ne(x.age))} • ${esc(x.address)}${x.years?' • विश्वासमा '+esc(ne(x.years))+' वर्ष':''}${x.contact?' • '+esc(x.contact):''}</div><div class="actions">${btn('cert','प्रमाणपत्र PDF',`data-id="${esc(x.id)}"`,'sm')}${btn('editcert','सम्पादन',`data-id="${esc(x.id)}"`,'alt sm')}${btn('del','हटाउनुहोस्',`data-c="certificates" data-id="${esc(x.id)}"`,'del sm')}</div></div>`).join('')||empty}`;
+ },
+ verses:()=>`<h2>बाइबल पद बैंक</h2><div class="muted">सुरुका पदहरू सरल भावार्थ हुन्; आधिकारिक अनुवाद होइनन्।</div><br>${isAdmin()?`<div class="actions">${btn('add','+ पद थप्नुहोस्','data-c="verses"')}</div><br>`:''}${allVerses().map(x=>`<div class="card">${esc(x.text)}<div class="muted">— ${esc(x.ref)}</div>${isAdmin()&&x.id?`<div class="actions">${editBtns('verses',x)}</div>`:''}</div>`).join('')}`,
+ approvals(){
+  if(!isAdmin())return PAGES.home();
+  const blocks=SHARED.filter(c=>db[c].some(x=>x.status==='pending')).map(c=>db[c].filter(x=>x.status==='pending').map(x=>`<div class="card"><span class="tag">${SCHEMA[c]()[0]}</span> <b>${esc(x.title)}</b><div class="muted">${showDate(x.date)} • ${esc(x.createdByName)}</div>${esc(x.details||'')}<div class="actions">${btn('approve','स्वीकृत',`data-c="${c}" data-id="${esc(x.id)}"`,'sm')}${btn('del','अस्वीकार',`data-c="${c}" data-id="${esc(x.id)}"`,'del sm')}</div></div>`).join('')).join('');
+  const users=db.users.filter(u=>u.status==='pending').length;
+  return `<h2>स्वीकृति</h2>${users?`<div class="card row"><div>${ne(users)} नयाँ प्रयोगकर्ता</div>${btn('go','हेर्नुहोस्','data-p="users"','sm')}</div>`:''}${blocks||(users?'':'<div class="card muted">स्वीकृति बाँकी केही छैन।</div>')}`;
+ },
+ users(){
+  if(!isAdmin())return PAGES.home();
+  return `<h2>प्रयोगकर्ता व्यवस्थापन</h2>${db.users.map(u=>`<div class="card"><b>${esc(u.name)}</b> <span class="tag ${u.status==='approved'?'':'pending'}">${u.status==='approved'?'सक्रिय':'बन्द / बाँकी'}</span><div class="muted">${esc(u.login||u.email)} • ${{admin:'Admin',treasurer:'कोषाध्यक्ष',member:'सदस्य'}[u.role]}</div>${u.id===me.id?'<div class="muted">(तपाईं)</div>':`<div class="actions">${btn('user','भूमिका / स्थिति',`data-id="${esc(u.id)}"`,'alt sm')}</div>`}</div>`).join('')}`;
+ },
+ backup(){
+  if(!isAdmin())return PAGES.home();
+  return `<h2>ब्याकअप र एक्सपोर्ट</h2><div class="card">सबै रेकर्ड JSON फाइलमा सुरक्षित गर्नुहोस्। पासवर्ड ब्याकअपमा राखिँदैन।<div class="actions">${btn('backup','JSON ब्याकअप डाउनलोड')}</div></div><div class="card"><label>ब्याकअप फाइल फर्काउनुहोस् (Restore)</label><input type="file" id="restore" accept=".json,application/json"></div>`;
+ },
+ more(){
+  const m=[['notices','सूचना','bell'],['committee','समिति','people'],['fellowship','संगति','heart'],['verses','बाइबल पद','book']];
+  if(isAdmin())m.push(['certificates','प्रमाणपत्र','cert'],['approvals','स्वीकृति','bell'],['users','प्रयोगकर्ता','user'],['backup','ब्याकअप','save']);
+  return `<h2>थप सेवाहरू</h2><div class="menu">${m.map(([p,l,i])=>`<button data-a="go" data-p="${p}">${icon(i)}${l}</button>`).join('')}<button data-a="perm">${icon('bell')}नोटिफिकेसन खोल्ने</button><button data-a="logout">${icon('exit')}लगआउट</button></div><p class="muted" style="margin-top:14px">${cloud?'साझा डाटाबेस जोडिएको छ।':'स्थानीय मोड: डाटा यो उपकरणमा मात्र छ।'}</p>`;
+ }
+};
+function render(){
+  if(!me||me.status!=='approved')return;
+  $('#auth').classList.add('hide');$('#app').classList.remove('hide');
+  const y=scrollY;$('#view').innerHTML=PAGES[page]();scrollTo(0,y);
+  const n=isAdmin()?pendingCount():approved('notices').length;
+  $('#bell').innerHTML=icon('bell')+(n?`<span class="badge">${ne(n)}</span>`:'');
+  $('#who').textContent=me.name;
+  const main=['home','finance','reports','events'];
+  $('nav').innerHTML=[['home','गृह','home'],['finance','भेटी/खर्च','money'],['reports','रिपोर्ट','report'],['events','कार्यक्रम','event'],['more','थप','more']].map(([p,l,i])=>`<button data-a="go" data-p="${p}" class="${page===p||(p==='more'&&!main.includes(page))?'on':''}">${icon(i)}${l}</button>`).join('');
+}
+const ACT={
+ go:d=>{page=d.p;render();scrollTo(0,0)},
+ bell:()=>ACT.go({p:isAdmin()?'approvals':'notices'}),
+ tab:d=>{finTab=d.t;render()},
+ add:d=>edit(d.c),edit:d=>edit(d.c,d.id),close:closeModal,
+ del:async d=>{if(!confirm('यो विवरण हटाउने?'))return;await remove(d.c,d.id);render()},
+ approve:async d=>{await save(d.c,{...db[d.c].find(x=>x.id===d.id),status:'approved'});render();toast('स्वीकृत भयो')},
+ newcert:d=>certForm(d.k),editcert:d=>certForm(null,d.id),
+ cert:async d=>{const r=db.certificates.find(x=>x.id===d.id);download(pdfBlob([await certCanvas(r)],842,595),'certificate-'+r.kind+'-'+r.date+'.pdf')},
+ pdf:async()=>{const r=range();download(await reportPdf('आर्थिक रिपोर्ट',r.period,r.rows,r.sum),'financial-report-'+today()+'.pdf')},
+ xlsx:()=>{const r=range();download(xlsxBlob([[CONFIG.churchName],['आर्थिक रिपोर्ट',r.period],[],['मिति (ई.सं.)','प्रकार','शीर्षक','नाम','प्रयोजन','रकम'],...r.rows.map(x=>[x.date,x.kind,x.type,x.person||'',x.purpose||'',x.amount]),[],['','','','','जम्मा आम्दानी',r.sum.income],['','','','','जम्मा खर्च',r.sum.expense],['','','','','बाँकी रकम',r.sum.balance]]),'financial-report-'+today()+'.xlsx')},
+ user:d=>{const u=db.users.find(x=>x.id===d.id);form(esc(u.name),[['role','भूमिका','select',[['member','सदस्य'],['treasurer','कोषाध्यक्ष'],['admin','Admin']]],['status','स्थिति','select',[['approved','स्वीकृत / सक्रिय'],['pending','बन्द / बाँकी']]]],u,async v=>{if(cloud)await cloud.fs.collection('users').doc(u.id).update({role:v.role,status:v.status});else{Object.assign(u,v);persist()}})},
+ backup:()=>{const data={app:'rhc-sutaiya',version:1,exportedAt:new Date().toISOString()};COLS.forEach(c=>data[c]=db[c]);download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'church-backup-'+today()+'.json')},
+ perm:async()=>{if(!('Notification'in window))return toast('यो उपकरणमा समर्थन छैन');toast(await Notification.requestPermission()==='granted'?'नोटिफिकेसन खुल्यो':'अनुमति दिइएन')},
+ logout
+};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;try{await ACT[b.dataset.a](b.dataset)}catch(err){fail(err)}});
+function validRecord(c,x){
+  if(!x||typeof x!=='object'||!/^[\w-]{1,60}$/.test(x.id||''))return false;
+  if(FIN.includes(c))return typeof x.amount==='number'&&x.amount>0&&/^\d{4}-\d\d-\d\d$/.test(x.date);
+  if(c==='certificates')return !!CERT[x.kind]&&typeof x.date==='string';
+  if(SHARED.includes(c))return typeof x.title==='string'&&typeof x.date==='string';
+  return true;
+}
+document.addEventListener('change',async e=>{
+  if(e.target.id==='from'||e.target.id==='to'){filter[e.target.id]=e.target.value;render()}
+  if(e.target.id==='restore'&&e.target.files[0]){
+    try{
+      const d=JSON.parse(await e.target.files[0].text());
+      if(d.app!=='rhc-sutaiya')throw new Error('यो यस एपको ब्याकअप होइन');
+      if(!confirm('ब्याकअपका रेकर्ड थपिनेछन्; उही ID भएका रेकर्ड बदलिनेछन्। अगाडि बढ्ने?'))return;
+      let n=0;for(const c of COLS)for(const x of d[c]||[])if(validRecord(c,x)){await save(c,x);n++}
+      render();toast(ne(n)+' रेकर्ड फर्काइयो');
+    }catch(err){toast('Restore असफल: '+err.message)}
+  }
+});
+(async function start(){
+  const get=async f=>{try{const r=await fetch(f,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
+  const [c,v,fb]=location.protocol==='file:'?[]:await Promise.all(['config.json','verses.json','firebase-config.json'].map(get));
+  if(c)CONFIG=Object.assign(CONFIG,c);if(Array.isArray(v)&&v.length)VERSES=v;
+  document.querySelectorAll('.logo').forEach(i=>i.src=LOGO);$('#cname').textContent=CONFIG.churchName;document.title=CONFIG.churchName;
+  if(fb&&fb.apiKey){try{await initCloud(fb)}catch(e){cloud=null;$('#auth').innerHTML='<div class="card">साझा डाटाबेस जोड्न सकिएन। इन्टरनेट जाँचेर फेरि खोल्नुहोस्।</div>'}return}
+  loadLocal();
+  const u=db.users.find(x=>x.id===sessionStorage.getItem(KEY)&&x.status==='approved');
+  u?enter(u):renderAuth();
+})();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
 </body>
 </html>
