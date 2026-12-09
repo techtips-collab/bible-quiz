@@ -1,5 +1,5 @@
 // ============================================================
-//  बाइबल क्विज — Revival Harvest Church
+//  बाईबल क्विज — Revival Harvest Church
 //  Developer: Gobinda Sunar (+9779809860090)
 // ============================================================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
@@ -86,7 +86,7 @@ function score(answers, key) {
 }
 const pctClass = p => p >= 80 ? "good" : p >= 50 ? "mid" : "low";
 
-/* ===================== बाइबल पुस्तकहरू ===================== */
+/* ===================== बाईबल पुस्तकहरू ===================== */
 const BOOKS = [
   ["उत्पत्ति", 50], ["प्रस्थान", 40], ["लेवी", 27], ["गन्ती", 36], ["व्यवस्था", 34], ["यहोशू", 24], ["न्यायकर्ता", 21], ["रूथ", 4],
   ["१ शमूएल", 31], ["२ शमूएल", 24], ["१ राजा", 22], ["२ राजा", 25], ["१ इतिहास", 29], ["२ इतिहास", 36], ["एज्रा", 10], ["नहेम्याह", 13],
@@ -161,7 +161,7 @@ async function boot(user) {
     isAdmin() ? renderAdmin("dash") : renderHome();
   } catch (e) {
     console.error(e);
-    app.innerHTML = `${header("बाइबल क्विज", `<button class="btn sm ghost-l" data-act="logout">बाहिर</button>`)}
+    app.innerHTML = `${header("बाईबल क्विज", `<button class="btn sm ghost-l" data-act="logout">बाहिर</button>`)}
       <main class="wrap"><div class="empty">⚠️ ${esc(errMsg(e))}<br><br><button class="btn primary" data-act="reload">फेरि लोड गर्नुहोस्</button></div></main>`;
   }
 }
@@ -174,7 +174,7 @@ function renderAuth(mode) {
   <div class="auth-wrap">
     <section class="auth-hero">
       <div><img class="logo-lg" src="${esc(CHURCH.logo)}" alt="">
-      <h1>बाइबल <span>क्विज</span></h1>
+      <h1>बाईबल <span>क्विज</span></h1>
       <p><b>${esc(CHURCH.name)}</b><br><small>${esc(CHURCH.address)}</small></p>
       <div class="slogan">✝ ${esc(CHURCH.slogan)}</div></div>
     </section>
@@ -245,7 +245,7 @@ function renderProfileSetup() {
   });
 }
 function renderBlocked() {
-  app.innerHTML = `${header("बाइबल क्विज", `<button class="btn sm ghost-l" data-act="logout">बाहिर</button>`)}
+  app.innerHTML = `${header("बाईबल क्विज", `<button class="btn sm ghost-l" data-act="logout">बाहिर</button>`)}
   <main class="wrap"><div class="empty">⛔ तपाईंको खाता अस्थायी रूपमा रोकिएको छ।<br>थप जानकारीका लागि चर्च एडमिनलाई सम्पर्क गर्नुहोस्।</div>${devCard()}</main>`;
 }
 
@@ -255,7 +255,7 @@ const H = { quizzes: [], subs: {}, atts: {}, keys: {}, keyPending: {} };
 function renderHome() {
   clearAll(); watchSelf();
   Object.assign(H, { quizzes: null, subs: {}, atts: {} });
-  app.innerHTML = `${header("बाइबल क्विज", `${isAdmin() ? `<button class="btn sm gold" data-act="go-admin">एडमिन</button>` : ""}<button class="btn sm ghost-l" data-act="logout">बाहिर</button>`)}
+  app.innerHTML = `${header("बाईबल क्विज", `${isAdmin() ? `<button class="btn sm gold" data-act="go-admin">एडमिन</button>` : ""}<button class="btn sm ghost-l" data-act="logout">बाहिर</button>`)}
   <main class="wrap">
     <section class="welcome"><div><div class="hi">नमस्ते, ${esc(me.p.name)} 🙏</div><div class="muted">📍 ${esc(me.p.address)}</div></div>
     <div class="stat-mini" id="myStat"></div></section>
@@ -369,7 +369,7 @@ function runPlay(q, att, questions, skewIn) {
   save();
 
   if (now() > deadline + 100000) {
-    app.innerHTML = `${header("बाइबल क्विज", `<button class="btn sm ghost-l" data-act="go-home">गृहपृष्ठ</button>`)}
+    app.innerHTML = `${header("बाईबल क्विज", `<button class="btn sm ghost-l" data-act="go-home">गृहपृष्ठ</button>`)}
       <main class="wrap"><div class="empty">⌛ यो क्विजको समय सकिइसकेको छ।</div></main>`;
     return;
   }
@@ -764,7 +764,7 @@ async function getAiModel() {
 }
 const LEVEL_TXT = { mixed: "a mix: about 40% easy, 40% medium, 20% hard", easy: "easy (for children and new believers)", medium: "medium", hard: "hard (detailed study questions)" };
 function aiPrompt({ book, chapter, verse, level, text, n, avoid }) {
-  const scope = book === "सम्पूर्ण बाइबल" ? "the whole Bible (mix Old and New Testament)" : `the book "${book}"${chapter ? `, chapter(s) ${chapter}` : ""}${verse ? `, verse(s) ${verse}` : ""}`;
+  const scope = book === "सम्पूर्ण बाईबल" ? "the whole Bible (mix Old and New Testament)" : `the book "${book}"${chapter ? `, chapter(s) ${chapter}` : ""}${verse ? `, verse(s) ${verse}` : ""}`;
   return `Create exactly ${n} multiple-choice quiz questions from ${scope} of the Nepali Bible.
 ${text ? `Use ONLY this passage text as the source:\n"""\n${text.slice(0, 60000)}\n"""\n` : ""}
 Rules:
