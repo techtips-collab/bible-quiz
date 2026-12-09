@@ -257,7 +257,7 @@ function renderHome() {
   Object.assign(H, { quizzes: null, subs: {}, atts: {} });
   app.innerHTML = `${header("बाइबल क्विज", `${isAdmin() ? `<button class="btn sm gold" data-act="go-admin">एडमिन</button>` : ""}<button class="btn sm ghost-l" data-act="logout">बाहिर</button>`)}
   <main class="wrap">
-    <section class="welcome"><div><div class="hi">नमस्ते, ${esc(me.p.name)} 🙏</div><div class="muted">📍 ${esc(me.p.address)}</div></div>
+    <section class="welcome"><div><div class="hi">जयमसिह, ${esc(me.p.name)} 🙏</div><div class="muted">📍 ${esc(me.p.address)}</div></div>
     <div class="stat-mini" id="myStat"></div></section>
     <h2 class="sec-t">क्विजहरू</h2><div id="quizList" class="grid"><div class="skeleton"></div><div class="skeleton"></div></div>
     <h2 class="sec-t">मेरो नतिजा</h2><div id="myResults" class="list"></div>
