@@ -183,7 +183,7 @@ function renderAuth(mode) {
         <button class="${reg ? "on" : ""}" data-act="auth-tab" data-m="register">नयाँ दर्ता</button></div>
       <form id="authForm" novalidate autocomplete="on">
         ${reg ? `
-        <div class="field"><label>पूरा नाम *</label><input name="name" maxlength="60" required placeholder="जस्तै: राम बहादुर बि.क." autocomplete="name"></div>
+        <div class="field"><label>पूरा नाम *</label><input name="name" maxlength="60" required placeholder="जस्तै: गाेविन्द सुनार" autocomplete="name"></div>
         <div class="field"><label>ठेगाना *</label><input name="address" maxlength="100" required placeholder="जस्तै: गढवा-४, सुतैया" autocomplete="street-address"></div>
         <div class="field"><label>मोबाइल नम्बर</label><input name="phone" maxlength="15" inputmode="tel" placeholder="९८XXXXXXXX" autocomplete="tel"></div>` : ""}
         <div class="field"><label>इमेल (Gmail) *</label><input name="email" type="email" required placeholder="you@gmail.com" autocomplete="email"></div>
@@ -225,7 +225,7 @@ async function doRegister(f) {
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, pw);
     await setDoc(doc(db, "users", cred.user.uid), { ...p, email: cred.user.email, role: "user", blocked: false, createdAt: serverTimestamp() });
-    toast("दर्ता सफल भयो! स्वागत छ 🙏", "ok");
+    toast("दर्ता सफल भयो! स्वागत छ जयमसिंह 🙏", "ok");
     registering = false; busy(false); boot(cred.user);
   } catch (e) { registering = false; busy(false); onErr(e); if (auth.currentUser) boot(auth.currentUser); }
 }
@@ -257,7 +257,7 @@ function renderHome() {
   Object.assign(H, { quizzes: null, subs: {}, atts: {} });
   app.innerHTML = `${header("बाईबल क्विज", `${isAdmin() ? `<button class="btn sm gold" data-act="go-admin">एडमिन</button>` : ""}<button class="btn sm ghost-l" data-act="logout">बाहिर</button>`)}
   <main class="wrap">
-    <section class="welcome"><div><div class="hi">नमस्ते, ${esc(me.p.name)} 🙏</div><div class="muted">📍 ${esc(me.p.address)}</div></div>
+    <section class="welcome"><div><div class="hi">जयमसिंह, ${esc(me.p.name)} 🙏</div><div class="muted">📍 ${esc(me.p.address)}</div></div>
     <div class="stat-mini" id="myStat"></div></section>
     <h2 class="sec-t">क्विजहरू</h2><div id="quizList" class="grid"><div class="skeleton"></div><div class="skeleton"></div></div>
     <h2 class="sec-t">मेरो नतिजा</h2><div id="myResults" class="list"></div>
